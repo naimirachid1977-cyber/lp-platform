@@ -1,4 +1,220 @@
 
+    styles.css 
+    Icône CSS
+    assets/styles
+     CSS 
+
+    simplex.js 
+    Icône JS
+    assets/simplex
+     JS 
+
+    app.js 
+    Icône JS
+    assets/app
+     JS 
+
+    extra-modules.js 
+    Icône JS
+    assets/extra-modules
+     JS 
+
+خطوة الرفع على naimirachid1977-cyber/lp-platform
+
+    افتح المستودع على الفرع main ثم ادخل إلى مجلد assets/ (أو أنشئه إذا لم يكن موجوداً).
+
+    ارفع الملفات الأربعة بنفس الأسماء أعلاه (styles.css, simplex.js, app.js, extra-modules.js) واضغط Commit changes.
+
+    تأكد من بقاء index.html وstudents.json في الجذر /، ثم أعد تحميل [https://naimirachid1977-cyber.github.io/lp-platform/](https://naimirachid1977-cyber.github.io/lp-platform/) بـ Ctrl + F5.
+
+هل اضفت التحليل الاقتصادي للحلول
+
+جزئياً فقط — النسخة الحالية في app.js تعرض الأساسيات الحسابية المرتبطة بالثنائية، لكنها لا تتضمن تحليلاً اقتصادياً متكاملاً للحلول
+.   
+assets/app.js
+ما هو موجود حالياً في app.js
+
+    صياغة النموذج الثنائي: عرض نصي مبسط لدالة الهدف الثنائية (Min W أو Max W)
+    .
+
+    حالة القيود والإشباع: مقارنة الطرف الأيمن (RHS) بالقيمة المتحققة وتصنيف القيد إلى «مشبع» أو «فائض»
+    .
+
+    التكاليف المختزلة: جدول بقيم المتغيرات وتكلفتها المختزلة من الصف الأخير للجدول النهائي
+    .
+
+assets/app.js
+ما هو ناقص للتحليل الاقتصادي الكامل
+
+    أسعار الظل (Shadow Prices / yi
+    yi​): استخراج قيم المتغيرات الثنائية الفعلية من الجدول النهائي وربطها بقيمة المورد الحدية.
+
+    مجالات الحساسية: حساب المدى المسموح لتغير معاملات دالة الهدف (cj
+    cj​) والحدود اليمنى (
+    bi
+    bi​) دون تغيّر الأساس الأمثل.
+
+    التفسير الاقتصادي للطلبة: التكلفة البديلة، ندرة الموارد غير المشبعة مقابل فائض الموارد، والتراخي التكميلي (Complementary Slackness).
+
+ضف كل شيء وضف التحليل للطلبة
+
+تمت إضافة التحليل الاقتصادي للطلبة، وحساب أسعار الظل، ومجالات الحساسية التقريبية للحدود اليمنى (RHS)، وتحديث الواجهة لربطها بالمحرك مباشرة في الملفات التالية:
+
+    index.html 
+    Icône HTML
+    index
+     HTML 
+
+    assets/simplex.js 
+    Icône JS
+    assets/simplex
+     JS 
+
+    assets/app.js 
+    Icône JS
+    assets/app
+     JS 
+
+ما الذي أُضيف فعلياً
+
+    تبويب «التحليل الاقتصادي للطلبة»: يولّد قراءة مبسطة تربط Z∗
+    Z∗ بالأنشطة الفعالة، وتحدد «عنق الزجاجة» (القيود المشبعة)، وفائض الموارد، وملاحظة التراخي التكميلي (
+    Complementary Slackness).
+
+    أسعار الظل (computeSensitivity في simplex.js): تقدير yi∗
+    yi∗​ عبر حل نظام 
+    BTy=cB
+    BTy=cB​ عند توفر أساس قياسي قابل للعكس، مع عرض جدول وتفسير حدي في الواجهة.
+
+    مجالات تغير RHS والتكاليف المختزلة: حساب المدى التقريبي للحفاظ على الأساس الأمثل لكل قيد، وعرض التكاليف المختزلة في تبويب الثنائية والحساسية.
+
+تنبيه منهجي سريع
+
+تقدير أسعار الظل ومجالات RHS هنا مبني على الأساس القياسي عند توفره، وقد يظهر كـ «غير متاح» في النماذج التي تحتوي قيود مساواة أو متغيرات اصطناعية في الأساس النهائي؛ ويمكن توسيعه لاحقاً لحساب مجالات معاملات دالة الهدف (cj
+cj​) أيضاً.
+
+الأن قدم لي كل حزمة الملفات التي ادرجها هنا
+
+Your ZIP bundle and project files are ready:
+
+    lp-platform-modular-v2.zip 
+    Icône ZIP
+    lp-platform-modular-v2
+     ZIP 
+
+    index.html 
+    Icône HTML
+    lp-platform-bundle/index
+     HTML 
+
+    students.json 
+    Icône JSON
+    lp-platform-bundle/students
+     JSON 
+
+    assets/styles.css [file-tag: code-generated-file-02a76f61-565c-46b3-a3d5-381f448f4442]
+
+    assets/simplex.js 
+    Icône JS
+    lp-platform-bundle/assets/simplex
+     JS 
+
+    assets/app.js 
+    Icône JS
+    lp-platform-bundle/assets/app
+     JS 
+
+    assets/extra-modules.js 
+    Icône JS
+    lp-platform-bundle/assets/extra-modules
+
+    window.ExtraModules = {
+      solveTransportation(supply, demand, cost) {
+        const s = [...supply], d = [...demand];
+        const m = s.length, n = d.length;
+        const alloc = Array.from({ length: m }, () => Array(n).fill(0));
+        let i = 0, j = 0, total = 0;
+        while (i < m && j < n) {
+          const x = Math.min(s[i], d[j]);
+          alloc[i][j] = x;
+          total += x * (cost[i]?.[j] || 0);
+          s[i] -= x; d[j] -= x;
+          if (s[i] === 0) i++; else j++;
+        }
+        return { alloc, total };
+      },
+      solveAssignment(mat) {
+        const n = mat.length;
+        let bestCost = Infinity, bestPerm = [];
+        const used = Array(n).fill(false), cur = [];
+        function dfs(r, sum) {
+          if (sum >= bestCost) return;
+          if (r === n) { bestCost = sum; bestPerm = [...cur]; return; }
+          for (let c = 0; c < n; c++) {
+            if (!used[c]) { used[c] = true; cur.push(c); dfs(r + 1, sum + (mat[r][c] || 0)); cur.pop(); used[c] = false; }
+          }
+        }
+        dfs(0, 0);
+        return { bestCost, bestPerm };
+      },
+      maxFlow(edges, src, dst) {
+        const cap = {};
+        edges.forEach(([u, v, w]) => {
+          cap[u] = cap[u] || {}; cap[v] = cap[v] || {};
+          cap[u][v] = (cap[u][v] || 0) + Number(w || 0);
+          cap[v][u] = cap[v][u] || 0;
+        });
+        let flow = 0;
+        while (true) {
+          const parent = { [src]: null }, q = [src];
+          while (q.length && !(dst in parent)) {
+            const u = q.shift();
+            Object.keys(cap[u] || {}).forEach((v) => {
+              if (!(v in parent) && cap[u][v] > 0) { parent[v] = u; q.push(v); }
+            });
+          }
+          if (!(dst in parent)) break;
+          let aug = Infinity;
+          for (let v = dst; v !== src; v = parent[v]) aug = Math.min(aug, cap[parent[v]][v]);
+          for (let v = dst; v !== src; v = parent[v]) { cap[parent[v]][v] -= aug; cap[v][parent[v]] += aug; }
+          flow += aug;
+        }
+        return flow;
+      }
+    };
+
+محتويات الحزمة
+
+تضم lp-platform-modular-v2.zip النسخة المحدّثة الكاملة بالهيكل المطلوب:
+
+    index.html (واجهة الربط وتبويب التحليل الاقتصادي للطلبة)
+
+    students.json (قائمة تسجيل تجريبية للتحقق الاختياري)
+
+    assets/styles.css (التنسيق وقواعد الطباعة)
+
+    assets/simplex.js (محرك Two-Phase Simplex وحساب الحساسية وأسعار الظل)
+
+    assets/app.js (إدارة الواجهة، الرسم البياني، والتحليل الاقتصادي للطلبة)
+
+    assets/extra-modules.js (النقل والتعيين وأقصى تدفق)
+
+طريقة الاستخدام السريعة
+
+    فك ضغط lp-platform-modular-v2.zip مع الحفاظ على مجلد assets/ كما هو.
+
+    ارفع الملفات إلى الفرع main في مستودعك على GitHub (أو شغّلها محلياً عبر خادم بسيط مثل python3 -m http.server).
+
+    حدّث students.json بأرقام التسجيل الفعلية لطلبتك إذا أردت تفعيل العلامة المائية.
+
+Limite atteinte. Réinitialisation : 28 déc.Limite atteinte · Réinitialisation : 28 déc.
+Voir l'utilisation
+Forfait supérieur
+
+
+Gemini est une IA et peut se tromper.
+Analyse…
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,7 +229,7 @@
       <div class="brand-badge">LP</div>
       <div>
         <h1>منصة البرمجة الخطية — النواة العلمية</h1>
-        <small>Two-Phase Simplex · تشخيص الحالات الخاصة · الرسم البياني · تصدير نظيف</small>
+        <small>Two-Phase Simplex · التحليل الاقتصادي للطلبة · الحساسية · الرسم البياني</small>
       </div>
     </div>
     <div class="row no-print">
@@ -94,6 +310,7 @@
 
     <div class="tabs no-print">
       <button class="tab-btn active" type="button" onclick="switchTab('simplex', this)">السمبلكس والجداول</button>
+      <button class="tab-btn" type="button" onclick="switchTab('econ', this)">التحليل الاقتصادي للطلبة</button>
       <button class="tab-btn" type="button" onclick="switchTab('dual', this)">الثنائية والحساسية</button>
       <button class="tab-btn" type="button" onclick="switchTab('graph', this)">الرسم البياني</button>
     </div>
@@ -102,6 +319,12 @@
       <div id="diagBox" class="box"></div>
       <div id="solBox" class="box"></div>
       <div id="tableausBox"></div>
+    </section>
+
+    <section id="tab-econ" class="card panel">
+      <div id="studentEconBox" class="box"></div>
+      <div id="shadowTableBox" class="box"></div>
+      <div id="rhsRangeBox" class="box"></div>
     </section>
 
     <section id="tab-dual" class="card panel">
@@ -126,5 +349,5 @@
 </body>
 </html>
 
-index.html
-Affichage de index.html.
+lp-platform-bundle/index.html
+Affichage de lp-platform-bundle/index.html.
