@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة البرمجة الخطية وبحوث العمليات</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #16202a;
+      --muted: #5b6875;
+      --accent: #0f5c4d;
+      --accent-soft: #e6f3f0;
+      --border: #d9e1e8;
+      --warn: #8a4b08;
+      --warn-soft: #fff4e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.secondary { background: #334155; }
+    button.ghost { background: var(--accent-soft); color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #f0cfa0;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+    th { background: #f8fafc; }
+    canvas { width: 100%; max-width: 560px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .watermark {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    @media print {
+      header, #authCard, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>منصة البرمجة الخطية وبحوث العمليات</h1>
+    <div id="sessionBar" class="hidden">
+      <span id="studentInfo" class="badge"></span>
+      <button class="ghost" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authCard" class="card">
+      <h2>الدخول برقم التسجيل الجامعي (Matricule)</h2>
+      <div class="grid">
+        <div>
+          <label for="matriculeInput">رقم التسجيل</label>
+          <input id="matriculeInput" type="text" placeholder="مثال: 20243104512" />
+        </div>
+      </div>
+      <div class="row">
+        <button onclick="login()">دخول</button>
+        <button class="ghost" onclick="toggleRegister()">طلب تفعيل جديد</button>
+      </div>
+      <div id="authMsg" class="notice hidden"></div>
+
+      <div id="registerBox" class="card hidden" style="margin-top:16px; background:#f9fbfc;">
+        <h3>نموذج طلب التفعيل</h3>
+        <div class="grid">
+          <div><label>الاسم الكامل</label><input id="regName" type="text" /></div>
+          <div><label>رقم التسجيل</label><input id="regMatricule" type="text" /></div>
+          <div><label>الفوج</label><input id="regGroup" type="text" placeholder="G1" /></div>
+        </div>
+        <div class="row">
+          <button onclick="saveRequest()">حفظ الطلب وتوليد الرسالة</button>
+          <button class="secondary" onclick="copyRequest()">نسخ الرسالة</button>
+        </div>
+        <textarea id="regMessage" rows="4" class="hidden" style="margin-top:10px;" readonly></textarea>
+      </div>
+    </section>
+
+    <section id="appCard" class="card hidden">
+      <h2>محرك حل مسائل البرمجة الخطية (2D + سمبلكس مبسط)</h2>
+      <div class="grid">
+        <div>
+          <label>نوع المسألة</label>
+          <select id="optType">
+            <option value="max">تعظيم (Max)</option>
+            <option value="min">تدنئة (Min)</option>
+          </select>
+        </div>
+        <div><label>معامل x₁ في الهدف</label><input id="c1" type="number" step="any" value="40" /></div>
+        <div><label>معامل x₂ في الهدف</label><input id="c2" type="number" step="any" value="30" /></div>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <div><label>قيد 1: a₁₁</label><input id="a11" type="number" step="any" value="2" /></div>
+        <div><label>قيد 1: a₁₂</label><input id="a12" type="number" step="any" value="1" /></div>
+        <div><label>قيد 1: b₁ (&le;)</label><input id="b1" type="number" step="any" value="100" /></div>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <div><label>قيد 2: a₂₁</label><input id="a21" type="number" step="any" value="1" /></div>
+        <div><label>قيد 2: a₂₂</label><input id="a22" type="number" step="any" value="2" /></div>
+        <div><label>قيد 2: b₂ (&le;)</label><input id="b2" type="number" step="any" value="80" /></div>
+      </div>
+
+      <div class="row no-print">
+        <button onclick="solveLP()">حل ورسم المسألة</button>
+        <button class="secondary" onclick="window.print()">تصدير / طباعة PDF</button>
+      </div>
+
+      <div id="solutionBox" style="margin-top:16px;"></div>
+      <div class="row"><canvas id="lpCanvas" width="560" height="340"></canvas></div>
+      <div id="watermark" class="watermark"></div>
+    </section>
+  </main>
+
+  <script>
+    const FALLBACK_STUDENTS = [
+      { matricule: "20243104512", name: "ياسين بن عمر", group: "G1", active: true },
+      { matricule: "20243108890", name: "سارة بوعلام", group: "G2", active: false }
+    ];
+    let studentsList = [...FALLBACK_STUDENTS];
+    let currentStudent = null;
+
+    async function loadStudents() {
+      try {
+        const res = await fetch("./students.json?v=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.students)) studentsList = data.students;
+        }
+      } catch (_) {}
+    }
+
+    function toggleRegister() {
+      document.getElementById("registerBox").classList.toggle("hidden");
+    }
+
+    function saveRequest() {
+      const name = document.getElementById("regName").value.trim();
+      const matricule = document.getElementById("regMatricule").value.trim();
+      const group = document.getElementById("regGroup").value.trim() || "G1";
+      if (!name || !matricule) return alert("يرجى إدخال الاسم ورقم التسجيل.");
+      const pending = JSON.parse(localStorage.getItem("lp_pending_requests") || "[]");
+      pending.push({ name, matricule, group, date: new Date().toISOString() });
+      localStorage.setItem("lp_pending_requests", JSON.stringify(pending));
+      const msg = `طلب تفعيل منصة البرمجة الخطية:\nالاسم: ${name}\nرقم التسجيل: ${matricule}\nالفوج: ${group}`;
+      const ta = document.getElementById("regMessage");
+      ta.value = msg;
+      ta.classList.remove("hidden");
+    }
+
+    function copyRequest() {
+      const ta = document.getElementById("regMessage");
+      if (!ta.value) return;
+      navigator.clipboard?.writeText(ta.value);
+      alert("تم نسخ رسالة الطلب.");
+    }
+
+    function login() {
+      const mat = document.getElementById("matriculeInput").value.trim();
+      const msg = document.getElementById("authMsg");
+      const found = studentsList.find(s => String(s.matricule).trim() === mat);
+      if (!found) {
+        msg.textContent = "رقم التسجيل غير موجود في القائمة. يمكنك إرسال طلب تفعيل.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (!found.active) {
+        msg.textContent = "الحساب غير مفعّل بعد. يرجى إتمام التفعيل ثم المحاولة.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      currentStudent = found;
+      msg.classList.add("hidden");
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("appCard").classList.remove("hidden");
+      document.getElementById("sessionBar").classList.remove("hidden");
+      document.getElementById("studentInfo").textContent = `${found.name} | ${found.matricule} (${found.group || ""})`;
+      document.getElementById("watermark").textContent = `نسخة مخصصة للطالب: ${found.name} — رقم التسجيل: ${found.matricule}`;
+      solveLP();
+    }
+
+    function logout() {
+      currentStudent = null;
+      document.getElementById("appCard").classList.add("hidden");
+      document.getElementById("sessionBar").classList.add("hidden");
+      document.getElementById("authCard").classList.remove("hidden");
+    }
+
+    function solveLP() {
+      const type = document.getElementById("optType").value;
+      const c1 = +document.getElementById("c1").value || 0;
+      const c2 = +document.getElementById("c2").value || 0;
+      const a11 = +document.getElementById("a11").value || 0;
+      const a12 = +document.getElementById("a12").value || 0;
+      const b1 = +document.getElementById("b1").value || 0;
+      const a21 = +document.getElementById("a21").value || 0;
+      const a22 = +document.getElementById("a22").value || 0;
+      const b2 = +document.getElementById("b2").value || 0;
+
+      const pts = [{ x: 0, y: 0 }];
+      if (a11 !== 0) pts.push({ x: b1 / a11, y: 0 });
+      if (a12 !== 0) pts.push({ x: 0, y: b1 / a12 });
+      if (a21 !== 0) pts.push({ x: b2 / a21, y: 0 });
+      if (a22 !== 0) pts.push({ x: 0, y: b2 / a22 });
+      const det = a11 * a22 - a12 * a21;
+      if (Math.abs(det) > 1e-9) {
+        pts.push({ x: (b1 * a22 - a12 * b2) / det, y: (a11 * b2 - b1 * a21) / det });
+      }
+
+      const eps = 1e-6;
+      const feasible = pts.filter(p =>
+        p.x >= -eps && p.y >= -eps &&
+        a11 * p.x + a12 * p.y <= b1 + eps &&
+        a21 * p.x + a22 * p.y <= b2 + eps
+      ).map(p => ({ x: Math.max(0, p.x), y: Math.max(0, p.y), z: c1 * Math.max(0, p.x) + c2 * Math.max(0, p.y) }));
+
+      let best = null;
+      for (const p of feasible) {
+        if (!best || (type === "max" ? p.z > best.z : p.z < best.z)) best = p;
+      }
+
+      const box = document.getElementById("solutionBox");
+      if (!best) {
+        box.innerHTML = "<div class='notice'>لا توجد منطقة حل ممكنة ضمن القيود المدخلة.</div>";
+        return;
+      }
+
+      let rows = feasible.map(p => `<tr><td>${p.x.toFixed(2)}</td><td>${p.y.toFixed(2)}</td><td>${p.z.toFixed(2)}</td></tr>`).join("");
+      box.innerHTML = `
+        <p><strong>الحل الأمثل:</strong> x₁ = ${best.x.toFixed(2)} ، x₂ = ${best.y.toFixed(2)} ، Z = ${best.z.toFixed(2)}</p>
+        <table><thead><tr><th>x₁</th><th>x₂</th><th>Z</th></tr></thead><tbody>${rows}</tbody></table>
+      `;
+      drawCanvas(a11, a12, b1, a21, a22, b2, best);
+    }
+
+    function drawCanvas(a11, a12, b1, a21, a22, b2, best) {
+      const canvas = document.getElementById("lpCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const pad = 40;
+      const maxX = Math.max(10, best.x * 1.4, a11 ? b1 / a11 : 10, a21 ? b2 / a21 : 10);
+      const maxY = Math.max(10, best.y * 1.4, a12 ? b1 / a12 : 10, a22 ? b2 / a22 : 10);
+      const sx = (x) => pad + (x / maxX) * (canvas.width - pad * 2);
+      const sy = (y) => canvas.height - pad - (y / maxY) * (canvas.height - pad * 2);
+
+      ctx.strokeStyle = "#334155";
+      ctx.beginPath();
+      ctx.moveTo(pad, pad); ctx.lineTo(pad, canvas.height - pad); ctx.lineTo(canvas.width - pad, canvas.height - pad);
+      ctx.stroke();
+
+      function line(a, b, c, color) {
+        if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9) return;
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        if (Math.abs(b) > 1e-9) {
+          ctx.moveTo(sx(0), sy(c / b));
+          ctx.lineTo(sx(maxX), sy((c - a * maxX) / b));
+        } else {
+          ctx.moveTo(sx(c / a), sy(0));
+          ctx.lineTo(sx(c / a), sy(maxY));
+        }
+        ctx.stroke();
+      }
+      line(a11, a12, b1, "#0f5c4d");
+      line(a21, a22, b2, "#b45309");
+
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.arc(sx(best.x), sy(best.y), 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    loadStudents();
+  </script>
+</body>
+</html>
