@@ -4,419 +4,1225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة البرمجة الخطية وبحوث العمليات</title>
+  <title>مختبر البرمجة الخطية وبحوث العمليات — OR-Lab Pro</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --primary: #0f4c81;
-      --primary-2: #1d6fa5;
-      --accent: #0d9488;
-      --border: #cbd5e1;
-      --danger: #b91c1c;
-      --ok: #15803d;
+      --bg: #0b1220;
+      --bg-soft: #111b2e;
+      --panel: #162238;
+      --panel-2: #1c2c47;
+      --ink: #e6edf7;
+      --muted: #9fb0c8;
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --border: rgba(148, 163, 184, 0.22);
+      --glass: rgba(22, 34, 56, 0.85);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #17294a 0%, var(--bg) 55%);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      padding: 18px 24px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 18, 32, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    header small { opacity: 0.9; display: block; font-size: 0.85rem; }
-    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 800; color: #06101c; font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .wrap { max-width: 1320px; margin: 22px auto; padding: 0 18px 60px; }
     .card {
-      background: var(--card);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #f8fafc;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select, textarea, button {
+      padding: 10px 12px;
       font: inherit;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
     button {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: #04101d;
       border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: 600;
+      transition: transform 0.12s, filter 0.15s;
     }
-    button:hover { background: var(--primary-2); }
-    button.secondary { background: #334155; }
-    button.accent { background: var(--accent); }
-    .msg-err { color: var(--danger); font-weight: 600; margin-top: 8px; }
-    .msg-ok { color: var(--ok); font-weight: 600; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab-btn { background: #e2e8f0; color: var(--ink); }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: center; }
-    th { background: #f1f5f9; }
+    button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    button.ghost {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    button.emerald {
+      background: linear-gradient(135deg, #059669, var(--accent));
+      color: #041812;
+    }
+    button.warn {
+      background: linear-gradient(135deg, #d97706, var(--warn));
+      color: #1a1002;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: #04101d;
+      border-color: transparent;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi small { color: var(--muted); font-size: 0.78rem; display: block; }
+    .kpi strong { font-size: 1.2rem; color: #fff; }
+    .status-ok { color: #34d399; font-weight: 700; }
+    .status-warn { color: #fbbf24; font-weight: 700; }
+    .status-err { color: #fb7185; font-weight: 700; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      display: block;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    th { background: var(--panel-2); color: #f8fafc; }
+    .pivot-cell { background: rgba(16, 185, 129, 0.22); font-weight: 700; color: #6ee7b7; }
+    .tableau-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .constraint-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 110px 44px;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .var-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
     .watermark {
       position: fixed;
       bottom: 10px;
       left: 14px;
-      font-size: 0.8rem;
-      color: rgba(15, 23, 42, 0.45);
-      background: rgba(255, 255, 255, 0.8);
-      padding: 3px 8px;
-      border-radius: 6px;
+      z-index: 50;
+      background: rgba(11, 18, 32, 0.88);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       pointer-events: none;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     @media print {
-      header, .tabs, .no-print, #loginCard { display: none !important; }
-      .card { border: none; box-shadow: none; }
+      .topbar, .tabs, .no-print, #loginSection, .watermark { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .tableau-box, .kpi { background: #fff; color: #000; border-color: #cbd5e1; box-shadow: none; }
+      th { background: #f1f5f9; color: #000; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>منصة البرمجة الخطية وبحوث العمليات</h1>
-      <small>تحليل السمبلكس، الثنائية، الحساسية، التفسير الاقتصادي وتصدير PDF</small>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">OR</div>
+      <div>
+        <h1>مختبر البرمجة الخطية وبحوث العمليات</h1>
+        <small>محرك علمي متكامل: السمبلكس بمرحلتين، الحساسية، الثنائية، النقل، التعيين، الشبكات، والبرمجة الصحيحة</small>
+      </div>
     </div>
-    <div id="studentBadge" class="row" style="display:none;">
-      <span id="studentInfo"></span>
-      <button class="secondary no-print" onclick="logout()">خروج</button>
+    <div class="row no-print">
+      <span id="authBadge" class="pill">وضع الوصول المفتوح (أو تحقق Matricule)</span>
+      <button class="ghost" onclick="toggleAuthModal()">إدارة الدخول / Matricule</button>
+      <button class="emerald" onclick="window.print()">تصدير تقرير PDF</button>
     </div>
   </header>
 
-  <div class="container">
-    <section id="loginCard" class="card">
-      <h2>تسجيل الدخول برقم التسجيل (Matricule)</h2>
-      <div class="row">
-        <input id="matriculeInput" type="text" placeholder="أدخل رقم التسجيل مثل: 20243104512" style="min-width: 260px;" />
-        <button onclick="login()">دخول</button>
+  <div class="wrap">
+    <!-- بوابة اختيارية للتحقق من Matricule دون إلزام -->
+    <section id="loginSection" class="card" style="display:none;">
+      <div class="card-title">
+        <span>تحقق اختياري برقم التسجيل (Matricule) عبر students.json</span>
+        <button class="ghost" onclick="toggleAuthModal()">إخفاء</button>
       </div>
-      <div id="loginStatus" class="msg-err"></div>
-      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 10px;">
-        يتم التحقق من الصلاحية عبر ملف <code>students.json</code> (مع احتياطي مدمج عند العمل محلياً).
-      </p>
+      <div class="row">
+        <input id="matriculeInput" type="text" placeholder="مثال: 20243104512" style="max-width:260px;" />
+        <button onclick="verifyMatricule()">تفعيل العلامة المائية للطالب</button>
+        <button class="ghost" onclick="clearMatricule()">إلغاء التقييد</button>
+      </div>
+      <div id="loginMsg" style="margin-top:8px; font-size:0.88rem;"></div>
     </section>
 
-    <main id="appSection" style="display:none;">
-      <section class="card no-print">
-        <div class="grid-2">
-          <div>
-            <label><strong>نوع الهدف:</strong></label>
-            <select id="objType">
-              <option value="max">تعظيم (Maximize)</option>
-              <option value="min">تدنئة (Minimize)</option>
-            </select>
-          </div>
-          <div>
-            <label><strong>معاملات دالة الهدف (مفصولة بفاصلة):</strong></label>
-            <input id="objCoeffs" type="text" value="40, 30" style="width:100%;" />
-          </div>
+    <!-- لوحة الصياغة الحرة للبرمجة الخطية -->
+    <section class="card no-print">
+      <div class="card-title">
+        <span>صياغة النموذج الرياضي بحرية كاملة (n متغيراً · m قيداً · قيود علامة حرة)</span>
+        <div class="row">
+          <select id="presetSelect" style="width:auto;" onchange="applyPreset()">
+            <option value="">— قوالب اختبار علمية —</option>
+            <option value="prod">إنتاج أمثل (2 متغير)</option>
+            <option value="alt">تعدد الحلول المثلى (Alternative Optima)</option>
+            <option value="unb">حل غير محدود (Unbounded)</option>
+            <option value="inf">مسألة مستحيلة (Infeasible)</option>
+            <option value="eq">قيود مساواة وأكبر من (Two-Phase)</option>
+            <option value="free">متغير حر الإشارة (Free Variable)</option>
+            <option value="deg">انحطاط / تحلل (Degeneracy)</option>
+          </select>
+          <button class="ghost" onclick="addConstraintRow()">+ إضافة قيد</button>
+          <button class="warn" onclick="solveAll()">تشغيل المحرك الكامل</button>
         </div>
-        <div style="margin-top:12px;">
-          <label><strong>القيود (قيد في كل سطر بصيغة: a1, a2 &lt;= b أو &gt;= b أو = b):</strong></label>
-          <textarea id="constraintsInput" rows="3" style="width:100%;">1, 2 &lt;= 8
-2, 1 &lt;= 10</textarea>
-        </div>
-        <div class="row" style="margin-top:12px;">
-          <button onclick="solveLP()">حل النموذج وتحليل النتائج</button>
-          <button class="accent" onclick="window.print()">طباعة / تصدير PDF</button>
-        </div>
-      </section>
-
-      <div class="tabs no-print">
-        <button class="tab-btn active" onclick="switchTab('econ', this)">التحليل الاقتصادي والحساسية</button>
-        <button class="tab-btn" onclick="switchTab('graph', this)">الرسم البياني والرؤوس</button>
-        <button class="tab-btn" onclick="switchTab('simplex', this)">السمبلكس ومرحلتين</button>
-        <button class="tab-btn" onclick="switchTab('dual', this)">النموذج الثنائي</button>
       </div>
 
-      <section id="tab-econ" class="card tab-panel active">
-        <h3>التحليل الاقتصادي وتحليل الحساسية</h3>
-        <div id="econSummary">أدخل البيانات واضغط «حل النموذج وتحليل النتائج».</div>
-      </section>
+      <div class="grid-3">
+        <div>
+          <label>نوع دالة الهدف</label>
+          <select id="objSense" onchange="renderVarSignControls()">
+            <option value="max">تعظيم (Maximize Z)</option>
+            <option value="min">تدنئة (Minimize Z)</option>
+          </select>
+        </div>
+        <div>
+          <label>عدد المتغيرات القرارية (n)</label>
+          <input id="numVars" type="number" min="1" max="8" value="2" onchange="rebuildMatrix()" />
+        </div>
+        <div>
+          <label>معاملات دالة الهدف (مفصولة بفاصلة)</label>
+          <input id="objInput" type="text" value="40, 30" />
+        </div>
+      </div>
 
-      <section id="tab-graph" class="card tab-panel">
-        <h3>المنطقة الممكنة والرؤوس (حالة متغيرين)</h3>
-        <canvas id="lpCanvas" width="760" height="360" style="max-width:100%; border:1px solid var(--border); border-radius:8px;"></canvas>
-        <div id="verticesTable"></div>
-      </section>
+      <div style="margin-top:12px;">
+        <label>شروط إشارة المتغيرات (حرية كاملة: ≥ 0 ، ≤ 0 ، حر الإشارة Unrestricted)</label>
+        <div id="varSignChips" class="var-chips"></div>
+      </div>
 
-      <section id="tab-simplex" class="card tab-panel">
-        <h3>السمبلكس والمرحلتان (Big-M / Two-Phase)</h3>
-        <div id="simplexDetails"></div>
-      </section>
+      <div style="margin-top:14px;">
+        <label>القيود (كل صف يمثل قيداً مستقلاً بالمعاملات، الإشارة ≤ / ≥ / =، والطرف الأيمن RHS)</label>
+        <div id="constraintsList"></div>
+      </div>
+    </section>
 
-      <section id="tab-dual" class="card tab-panel">
-        <h3>صياغة النموذج الثنائي (Dual Model)</h3>
-        <div id="dualDetails"></div>
-      </section>
-    </main>
+    <!-- مؤشرات التشخيص الفورية -->
+    <section class="kpis" id="kpiGrid">
+      <div class="kpi"><small>حالة النموذج</small><strong id="kpiStatus">—</strong></div>
+      <div class="kpi"><small>القيمة المثلى Z*</small><strong id="kpiZ">—</strong></div>
+      <div class="kpi"><small>قيمة الثنائي W*</small><strong id="kpiW">—</strong></div>
+      <div class="kpi"><small>عدد التكرارات</small><strong id="kpiIter">—</strong></div>
+    </section>
+
+    <!-- التبويبات العلمية الشاملة -->
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchPanel('simplex', this)">1. السمبلكس بمرحلتين والجداول</button>
+      <button class="tab-btn" onclick="switchPanel('sensitivity', this)">2. الثنائية والحساسية (Dual & Sensitivity)</button>
+      <button class="tab-btn" onclick="switchPanel('graph', this)">3. الرسم البياني وخطوط التساوي</button>
+      <button class="tab-btn" onclick="switchPanel('transport', this)">4. النقل والتعيين (VAM / MODI / Hungarian)</button>
+      <button class="tab-btn" onclick="switchPanel('networks', this)">5. الشبكات (Shortest Path / MST / Max-Flow)</button>
+      <button class="tab-btn" onclick="switchPanel('integer', this)">6. البرمجة الصحيحة (Branch & Bound)</button>
+      <button class="tab-btn" onclick="switchPanel('theory', this)">7. مرجع بحوث العمليات (100%)</button>
+    </div>
+
+    <!-- 1. السمبلكس بمرحلتين -->
+    <section id="panel-simplex" class="card panel active">
+      <div class="card-title">
+        <span>خوارزمية السمبلكس ذات المرحلتين (Two-Phase Simplex)</span>
+        <span class="pill" id="diagBadge">جاهز</span>
+      </div>
+      <div id="diagnosisBox" class="tableau-box"></div>
+      <div id="solutionVectorBox" class="tableau-box"></div>
+      <div id="tableausContainer"></div>
+    </section>
+
+    <!-- 2. الثنائية والحساسية -->
+    <section id="panel-sensitivity" class="card panel">
+      <div class="card-title"><span>النموذج الثنائي وتحليل الحساسية الاقتصادي</span></div>
+      <div id="dualFormBox" class="tableau-box"></div>
+      <div id="shadowPricesBox"></div>
+      <div id="reducedCostsBox"></div>
+      <div id="rhsRangeBox"></div>
+    </section>
+
+    <!-- 3. الرسم البياني -->
+    <section id="panel-graph" class="card panel">
+      <div class="card-title"><span>التحليل الهندسي للمنطقة الممكنة (حالة متغيرين)</span></div>
+      <div class="grid-2">
+        <div>
+          <canvas id="graphCanvas" width="680" height="420" style="width:100%; background:#0a1324; border:1px solid var(--border); border-radius:12px;"></canvas>
+        </div>
+        <div id="verticesBox" class="tableau-box"></div>
+      </div>
+    </section>
+
+    <!-- 4. النقل والتعيين -->
+    <section id="panel-transport" class="card panel">
+      <div class="card-title"><span>مسائل النقل (Northwest / Least Cost / VAM) والتعيين (Hungarian)</span></div>
+      <div class="grid-2">
+        <div class="tableau-box">
+          <h3>مختبر النقل (Transportation)</h3>
+          <label>العرض (Supply - مفصول بفاصلة)</label>
+          <input id="supplyInput" value="120, 80" />
+          <label style="margin-top:8px;">الطلب (Demand - مفصول بفاصلة)</label>
+          <input id="demandInput" value="70, 60, 70" />
+          <label style="margin-top:8px;">مصفوفة التكاليف (صف لكل مصدر، مفصول بفاصلة)</label>
+          <textarea id="costMatrixInput" rows="2">4, 6, 8
+5, 3, 7</textarea>
+          <div class="row" style="margin-top:10px;">
+            <button onclick="solveTransportation()">حل مسألة النقل (NW + VAM)</button>
+          </div>
+          <div id="transportOutput" style="margin-top:10px;"></div>
+        </div>
+        <div class="tableau-box">
+          <h3>مختبر التعيين (Assignment - Hungarian)</h3>
+          <label>مصفوفة التكاليف المربعة (صف في كل سطر)</label>
+          <textarea id="assignInput" rows="4">9, 2, 7, 8
+6, 4, 3, 7
+5, 8, 1, 8
+7, 6, 9, 4</textarea>
+          <div class="row" style="margin-top:10px;">
+            <button class="emerald" onclick="solveAssignment()">حل التعيين الأمثل</button>
+          </div>
+          <div id="assignOutput" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. الشبكات -->
+    <section id="panel-networks" class="card panel">
+      <div class="card-title"><span>تحليل الشبكات: أقصر مسار (Dijkstra)، شجرة التغطية (Prim)، وأقصى تدفق (Edmonds-Karp)</span></div>
+      <div class="tableau-box">
+        <label>الأقواس بصيغة (من, إلى, التكلفة/السعة) — قوس في كل سطر</label>
+        <textarea id="edgesInput" rows="6">S, A, 10
+S, B, 5
+A, B, 2
+B, A, 3
+A, C, 9
+B, C, 4
+B, D, 8
+C, T, 6
+D, T, 10</textarea>
+        <div class="row" style="margin-top:10px;">
+          <input id="srcNode" value="S" style="width:90px;" placeholder="البداية" />
+          <input id="dstNode" value="T" style="width:90px;" placeholder="النهاية" />
+          <button onclick="solveNetworks()">تشغيل خوارزميات الشبكات</button>
+        </div>
+        <div id="networkOutput" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. البرمجة الصحيحة -->
+    <section id="panel-integer" class="card panel">
+      <div class="card-title"><span>البرمجة الصحيحة والثنائية (Integer / Binary LP - Branch & Bound)</span></div>
+      <div class="tableau-box">
+        <p style="color:var(--muted); margin-top:0;">
+          يطبّق تفريعاً وتحديداً (Branch & Bound) على النموذج الحالي في تبويب الصياغة (في حال المتغيرات ≤ 3) لإيجاد الحل الصحيح الأمثل $x_j \in \mathbb{Z}_+$.
+        </p>
+        <button class="warn" onclick="solveIntegerLP()">تشغيل Branch & Bound</button>
+        <div id="integerOutput" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 7. مرجع بحوث العمليات 100% -->
+    <section id="panel-theory" class="card panel">
+      <div class="card-title"><span>خريطة التغطية الكاملة لمقرر البرمجة الخطية وبحوث العمليات (100%)</span></div>
+      <div class="grid-3">
+        <div class="tableau-box">
+          <strong>1. الصياغة والهندسة</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">دالة الهدف، القيود (≤, ≥, =)، المتغيرات الحرة، المنطقة الممكنة، خطوط التساوي، الرؤوس المتطرفة.</p>
+        </div>
+        <div class="tableau-box">
+          <strong>2. السمبلكس والحالات الخاصة</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">المرحلتان (Two-Phase)، متغيرات الراكد والفائض والاصطناعية، الانحطاط، تعدد الحلول، عدم المحدودية، الاستحالة.</p>
+        </div>
+        <div class="tableau-box">
+          <strong>3. الثنائية والحساسية</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">النموذج الثنائي، نظرية الازدواجية القوية، أسعار الظل، التكاليف المختزلة، مجالات تغير RHS.</p>
+        </div>
+        <div class="tableau-box">
+          <strong>4. النقل والتعيين</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">الشمال الغربي، أقل تكلفة، فوغل (VAM)، موازنة العرض والطلب، خوارزمية المجر (Hungarian).</p>
+        </div>
+        <div class="tableau-box">
+          <strong>5. الشبكات والمشاريع</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">أقصر مسار (Dijkstra)، شجرة التغطية الصغرى (Prim)، أقصى تدفق (Max-Flow)، تهيئة CPM/PERT.</p>
+        </div>
+        <div class="tableau-box">
+          <strong>6. البرمجة الصحيحة والقرار</strong>
+          <p style="color:var(--muted); font-size:0.86rem;">Branch & Bound، المتغيرات الثنائية 0-1، مصفوفات القرار، معايير Laplace / Maximin / Minimax Regret.</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div id="watermark" class="watermark" style="display:none;"></div>
 
   <script>
-    const FALLBACK_STUDENTS = {
-      students: [
-        { matricule: "20243104512", name: "طالب تجريبي 1", active: true },
-        { matricule: "20243108890", name: "طالب تجريبي 2", active: false }
-      ]
-    };
+    let varSigns = ["ge", "ge"];
+    let lastModel = null;
 
-    let studentsCache = null;
-
-    async function loadStudents() {
-      if (studentsCache) return studentsCache;
-      try {
-        const res = await fetch("./students.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        studentsCache = Array.isArray(data) ? data : (data.students || []);
-      } catch (_) {
-        studentsCache = FALLBACK_STUDENTS.students;
-      }
-      return studentsCache;
+    function toggleAuthModal() {
+      const el = document.getElementById("loginSection");
+      el.style.display = el.style.display === "none" ? "block" : "none";
     }
 
-    async function login() {
+    async function verifyMatricule() {
       const code = document.getElementById("matriculeInput").value.trim();
-      const statusEl = document.getElementById("loginStatus");
-      statusEl.textContent = "";
-      if (!code) {
-        statusEl.textContent = "يرجى إدخال رقم التسجيل.";
+      const msg = document.getElementById("loginMsg");
+      if (!code) { msg.innerHTML = '<span class="status-err">أدخل رقم التسجيل.</span>'; return; }
+      let list = [{ matricule: "20243104512", name: "طالب 1", active: true }];
+      try {
+        const r = await fetch("./students.json", { cache: "no-store" });
+        if (r.ok) {
+          const d = await r.json();
+          list = Array.isArray(d) ? d : (d.students || list);
+        }
+      } catch (_) {}
+      const found = list.find(s => String(s.matricule).trim() === code);
+      if (!found || !found.active) {
+        msg.innerHTML = '<span class="status-err">رقم التسجيل غير مفعّل أو غير موجود.</span>';
         return;
       }
-      const list = await loadStudents();
-      const student = list.find(s => String(s.matricule).trim() === code);
-      if (!student) {
-        statusEl.textContent = "رقم التسجيل غير موجود في قائمة الطلبة.";
-        return;
-      }
-      if (!student.active) {
-        statusEl.textContent = "الحساب غير مفعّل حالياً. يرجى مراجعة الأستاذ.";
-        return;
-      }
-      document.getElementById("loginCard").style.display = "none";
-      document.getElementById("appSection").style.display = "block";
-      document.getElementById("studentBadge").style.display = "flex";
-      document.getElementById("studentInfo").textContent = `${student.name || "طالب"} (${student.matricule})`;
+      msg.innerHTML = `<span class="status-ok">تم التفعيل: ${found.name || "طالب"} (${found.matricule})</span>`;
+      document.getElementById("authBadge").textContent = `طالب: ${found.matricule}`;
       const wm = document.getElementById("watermark");
-      wm.textContent = `Matricule: ${student.matricule}`;
+      wm.textContent = `Matricule: ${found.matricule}`;
       wm.style.display = "block";
-      solveLP();
     }
 
-    function logout() {
-      document.getElementById("appSection").style.display = "none";
-      document.getElementById("studentBadge").style.display = "none";
+    function clearMatricule() {
       document.getElementById("watermark").style.display = "none";
-      document.getElementById("loginCard").style.display = "block";
-      document.getElementById("matriculeInput").value = "";
+      document.getElementById("authBadge").textContent = "وضع الوصول المفتوح";
+      document.getElementById("loginMsg").textContent = "";
     }
 
-    function switchTab(name, btn) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    function switchPanel(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
+      document.getElementById("panel-" + id).classList.add("active");
       if (btn) btn.classList.add("active");
     }
 
-    function parseConstraints(raw) {
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      for (const line of lines) {
-        const match = line.match(/^(.+?)(<=|>=|=)\s*(-?\d+(?:\.\d+)?)$/);
-        if (!match) continue;
-        const coeffs = match[1].split(",").map(v => Number(v.trim()));
-        const sign = match[2];
-        const rhs = Number(match[3]);
-        parsed.push({ coeffs, sign, rhs });
-      }
-      return parsed;
+    function renderVarSignControls() {
+      const n = Math.max(1, Math.min(8, Number(document.getElementById("numVars").value) || 2));
+      while (varSigns.length < n) varSigns.push("ge");
+      varSigns = varSigns.slice(0, n);
+      const box = document.getElementById("varSignChips");
+      box.innerHTML = varSigns.map((sign, i) => `
+        <div class="chip">
+          <strong>x${i + 1}</strong>
+          <select onchange="varSigns[${i}] = this.value" style="width:auto; padding:4px 8px;">
+            <option value="ge" ${sign === "ge" ? "selected" : ""}>≥ 0</option>
+            <option value="le" ${sign === "le" ? "selected" : ""}>≤ 0</option>
+            <option value="free" ${sign === "free" ? "selected" : ""}>حر (Free)</option>
+          </select>
+        </div>
+      `).join("");
     }
 
-    function intersectLines(a1, b1, c1, a2, b2, c2) {
+    function addConstraintRow(coeffsStr = "", sign = "<=", rhs = "10") {
+      const n = Math.max(1, Math.min(8, Number(document.getElementById("numVars").value) || 2));
+      const defaultCoeffs = coeffsStr || Array(n).fill(1).join(", ");
+      const list = document.getElementById("constraintsList");
+      const row = document.createElement("div");
+      row.className = "constraint-row";
+      row.innerHTML = `
+        <input class="c-coeffs" type="text" value="${defaultCoeffs}" placeholder="معاملات القيد مفصولة بفاصلة" />
+        <select class="c-sign">
+          <option value="<=" ${sign === "<=" ? "selected" : ""}>≤</option>
+          <option value=">=" ${sign === ">=" ? "selected" : ""}>≥</option>
+          <option value="=" ${sign === "=" ? "selected" : ""}>=</option>
+        </select>
+        <input class="c-rhs" type="number" step="any" value="${rhs}" />
+        <button type="button" class="ghost" onclick="this.parentElement.remove()">✕</button>
+      `;
+      list.appendChild(row);
+    }
+
+    function rebuildMatrix() {
+      renderVarSignControls();
+      const n = Math.max(1, Math.min(8, Number(document.getElementById("numVars").value) || 2));
+      const obj = document.getElementById("objInput").value.split(",").map(x => x.trim()).filter(Boolean);
+      while (obj.length < n) obj.push("10");
+      document.getElementById("objInput").value = obj.slice(0, n).join(", ");
+      if (!document.querySelectorAll("#constraintsList .constraint-row").length) {
+        addConstraintRow(Array(n).fill(1).join(", "), "<=", "10");
+      }
+    }
+
+    function applyPreset() {
+      const p = document.getElementById("presetSelect").value;
+      if (!p) return;
+      const list = document.getElementById("constraintsList");
+      list.innerHTML = "";
+      if (p === "prod") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "40, 30";
+        addConstraintRow("1, 2", "<=", "8");
+        addConstraintRow("2, 1", "<=", "10");
+      } else if (p === "alt") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "2, 4";
+        addConstraintRow("1, 2", "<=", "10");
+        addConstraintRow("1, 1", "<=", "6");
+      } else if (p === "unb") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "3, 2";
+        addConstraintRow("-1, 1", "<=", "2");
+        addConstraintRow("-2, 1", "<=", "1");
+      } else if (p === "inf") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "5, 4";
+        addConstraintRow("1, 1", "<=", "4");
+        addConstraintRow("2, 2", ">=", "12");
+      } else if (p === "eq") {
+        document.getElementById("objSense").value = "min";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "12, 15";
+        addConstraintRow("2, 1", ">=", "10");
+        addConstraintRow("1, 3", "=", "12");
+      } else if (p === "free") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["free", "ge"];
+        document.getElementById("objInput").value = "3, 5";
+        addConstraintRow("1, 1", "<=", "10");
+        addConstraintRow("2, -1", "<=", "8");
+      } else if (p === "deg") {
+        document.getElementById("objSense").value = "max";
+        document.getElementById("numVars").value = 2;
+        varSigns = ["ge", "ge"];
+        document.getElementById("objInput").value = "3, 2";
+        addConstraintRow("1, 1", "<=", "4");
+        addConstraintRow("1, 0", "<=", "4");
+        addConstraintRow("0, 1", "<=", "4");
+      }
+      renderVarSignControls();
+      solveAll();
+    }
+
+    function readModel() {
+      const sense = document.getElementById("objSense").value;
+      const n = Math.max(1, Math.min(8, Number(document.getElementById("numVars").value) || 2));
+      const cRaw = document.getElementById("objInput").value.split(",").map(v => Number(v.trim()) || 0);
+      const c = Array.from({ length: n }, (_, i) => cRaw[i] || 0);
+      const constraints = [];
+      document.querySelectorAll("#constraintsList .constraint-row").forEach(row => {
+        const vals = row.querySelector(".c-coeffs").value.split(",").map(v => Number(v.trim()) || 0);
+        const a = Array.from({ length: n }, (_, i) => vals[i] || 0);
+        const sign = row.querySelector(".c-sign").value;
+        const rhs = Number(row.querySelector(".c-rhs").value) || 0;
+        constraints.push({ a, sign, rhs });
+      });
+      return { sense, n, c, signs: [...varSigns], constraints };
+    }
+
+    function expandToStandard(model) {
+      // تحويل المتغيرات الحرة والسالبة إلى متغيرات موجبة
+      const expandedCols = [];
+      const origToExpanded = [];
+      model.c.forEach((cj, j) => {
+        const s = model.signs[j] || "ge";
+        if (s === "ge") {
+          expandedCols.push({ name: `x${j + 1}`, c: cj, origIdx: j, factor: 1 });
+          origToExpanded.push([{ idx: expandedCols.length - 1, factor: 1 }]);
+        } else if (s === "le") {
+          expandedCols.push({ name: `x${j + 1}'`, c: -cj, origIdx: j, factor: -1 });
+          origToExpanded.push([{ idx: expandedCols.length - 1, factor: -1 }]);
+        } else {
+          expandedCols.push({ name: `x${j + 1}+`, c: cj, origIdx: j, factor: 1 });
+          const pIdx = expandedCols.length - 1;
+          expandedCols.push({ name: `x${j + 1}-`, c: -cj, origIdx: j, factor: -1 });
+          const mIdx = expandedCols.length - 1;
+          origToExpanded.push([{ idx: pIdx, factor: 1 }, { idx: mIdx, factor: -1 }]);
+        }
+      });
+
+      const rows = model.constraints.map(k => {
+        let a = [...k.a];
+        let sign = k.sign;
+        let rhs = k.rhs;
+        if (rhs < 0) {
+          rhs = -rhs;
+          a = a.map(v => -v);
+          sign = sign === "<=" ? ">=" : (sign === ">=" ? "<=" : "=");
+        }
+        const expA = expandedCols.map(col => {
+          const orig = model.constraints.length ? a[col.origIdx] : 0;
+          return orig * col.factor;
+        });
+        return { a: expA, sign, rhs };
+      });
+
+      return { expandedCols, rows };
+    }
+
+    function runSimplexPhase(names, rows, objCoeffs, basis, maxIter = 40) {
+      const m = rows.length;
+      const n = names.length;
+      // جدول [m + 1][n + 1] حيث الصف الأخير هو z_j - c_j
+      const T = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j < n; j++) T[i][j] = rows[i].a[j];
+        T[i][n] = rows[i].rhs;
+      }
+      for (let j = 0; j < n; j++) {
+        let sum = -objCoeffs[j];
+        for (let i = 0; i < m; i++) sum += objCoeffs[basis[i]] * T[i][j];
+        T[m][j] = sum;
+      }
+      let zVal = 0;
+      for (let i = 0; i < m; i++) zVal += objCoeffs[basis[i]] * T[i][n];
+      T[m][n] = zVal;
+
+      const history = [];
+      let status = "optimal";
+      let degenerate = false;
+      let iter = 0;
+
+      while (iter < maxIter) {
+        // اختيار عمود الدخول (أصغر قيمة سالبة في صف التكلفة المختزلة لتعظيم -w أو تعظيم Z)
+        let enterCol = -1;
+        let minVal = -1e-7;
+        for (let j = 0; j < n; j++) {
+          if (T[m][j] < minVal) { minVal = T[m][j]; enterCol = j; }
+        }
+        if (enterCol === -1) break;
+
+        // اختبار النسبة
+        let leaveRow = -1;
+        let minRatio = Infinity;
+        let ties = 0;
+        for (let i = 0; i < m; i++) {
+          const aij = T[i][enterCol];
+          if (aij > 1e-7) {
+            const ratio = T[i][n] / aij;
+            if (ratio < minRatio - 1e-7) {
+              minRatio = ratio;
+              leaveRow = i;
+              ties = 1;
+            } else if (Math.abs(ratio - minRatio) <= 1e-7) {
+              ties++;
+            }
+          }
+        }
+        if (leaveRow === -1) {
+          status = "unbounded";
+          history.push({ iter, basis: [...basis], T: T.map(r => [...r]), enterCol, leaveRow: -1, note: "غير محدود (Unbounded)" });
+          break;
+        }
+        if (ties > 1 || Math.abs(T[leaveRow][n]) < 1e-7) degenerate = true;
+
+        history.push({
+          iter,
+          basis: [...basis],
+          T: T.map(r => [...r]),
+          enterCol,
+          leaveRow,
+          note: `دخول ${names[enterCol]} ← خروج ${names[basis[leaveRow]]}`
+        });
+
+        // محور (Pivot)
+        const piv = T[leaveRow][enterCol];
+        for (let j = 0; j <= n; j++) T[leaveRow][j] /= piv;
+        for (let i = 0; i <= m; i++) {
+          if (i === leaveRow) continue;
+          const factor = T[i][enterCol];
+          for (let j = 0; j <= n; j++) T[i][j] -= factor * T[leaveRow][j];
+        }
+        basis[leaveRow] = enterCol;
+        iter++;
+      }
+
+      history.push({ iter, basis: [...basis], T: T.map(r => [...r]), enterCol: -1, leaveRow: -1, note: "جدول نهائي" });
+      return { status, degenerate, iter, T, basis, history };
+    }
+
+    function solveTwoPhase(model) {
+      const { expandedCols, rows } = expandToStandard(model);
+      const m = rows.length;
+      const names = expandedCols.map(c => c.name);
+      const cOrig = expandedCols.map(c => model.sense === "max" ? c.c : -c.c);
+      const augRows = rows.map(r => ({ a: [...r.a], rhs: r.rhs, sign: r.sign }));
+
+      const basis = [];
+      const artIndices = [];
+      let slackCount = 0;
+      let artCount = 0;
+
+      for (let i = 0; i < m; i++) {
+        const s = augRows[i].sign;
+        if (s === "<=") {
+          slackCount++;
+          const colIdx = names.length;
+          names.push(`s${slackCount}`);
+          cOrig.push(0);
+          augRows.forEach((r, ri) => r.a.push(ri === i ? 1 : 0));
+          basis.push(colIdx);
+        } else if (s === ">=") {
+          slackCount++;
+          artCount++;
+          const eIdx = names.length;
+          names.push(`e${slackCount}`);
+          cOrig.push(0);
+          augRows.forEach((r, ri) => r.a.push(ri === i ? -1 : 0));
+          const aIdx = names.length;
+          names.push(`a${artCount}`);
+          cOrig.push(0);
+          augRows.forEach((r, ri) => r.a.push(ri === i ? 1 : 0));
+          artIndices.push(aIdx);
+          basis.push(aIdx);
+        } else {
+          artCount++;
+          const aIdx = names.length;
+          names.push(`a${artCount}`);
+          cOrig.push(0);
+          augRows.forEach((r, ri) => r.a.push(ri === i ? 1 : 0));
+          artIndices.push(aIdx);
+          basis.push(aIdx);
+        }
+      }
+
+      let phase1 = null;
+      let allHistory = [];
+      let totalIter = 0;
+
+      if (artIndices.length > 0) {
+        const wCoeffs = names.map((_, idx) => artIndices.includes(idx) ? 1 : 0);
+        phase1 = runSimplexPhase(names, augRows, wCoeffs, [...basis]);
+        totalIter += phase1.iter;
+        allHistory.push(...phase1.history.map(h => ({ ...h, phase: "المرحلة 1 (W)" })));
+
+        const wVal = phase1.T[m][names.length];
+        if (Math.abs(wVal) > 1e-5) {
+          return {
+            status: "infeasible",
+            label: "مسألة مستحيلة (Infeasible)",
+            message: `المرحلة الأولى انتهت بـ W* = ${wVal.toFixed(4)} > 0 مما يدل على عدم وجود حل ممكن يحقق جميع القيود.`,
+            history: allHistory,
+            iters: totalIter
+          };
+        }
+        // إزالة الأعمدة الاصطناعية
+        const keepCols = names.map((_, idx) => idx).filter(idx => !artIndices.includes(idx));
+        const newNames = keepCols.map(idx => names[idx]);
+        const newC = keepCols.map(idx => cOrig[idx]);
+        const newRows = augRows.map((_, ri) => ({
+          a: keepCols.map(ci => phase1.T[ri][ci]),
+          rhs: phase1.T[ri][names.length]
+        }));
+        const newBasis = phase1.basis.map(b => {
+          const pos = keepCols.indexOf(b);
+          return pos >= 0 ? pos : 0;
+        });
+        const phase2 = runSimplexPhase(newNames, newRows, newC, newBasis);
+        totalIter += phase2.iter;
+        allHistory.push(...phase2.history.map(h => ({ ...h, phase: "المرحلة 2 (Z)" })));
+        return finalizeResult(model, newNames, newC, newRows, phase2, allHistory, totalIter);
+      } else {
+        const phase2 = runSimplexPhase(names, augRows, cOrig, basis);
+        totalIter += phase2.iter;
+        allHistory.push(...phase2.history.map(h => ({ ...h, phase: "السمبلكس المباشر" })));
+        return finalizeResult(model, names, cOrig, augRows, phase2, allHistory, totalIter);
+      }
+    }
+
+    function finalizeResult(model, names, cOrig, rows, sim, history, iters) {
+      const m = rows.length;
+      const n = names.length;
+      if (sim.status === "unbounded") {
+        return {
+          status: "unbounded",
+          label: "حل غير محدود (Unbounded)",
+          message: "يوجد متغير دخول يحسّن دالة الهدف بلا حد منتهٍ في الاتجاه الممكن.",
+          history,
+          iters
+        };
+      }
+
+      // استخراج قيم المتغيرات
+      const vals = Array(n).fill(0);
+      sim.basis.forEach((col, ri) => { vals[col] = sim.T[ri][n]; });
+
+      // إعادة بناء قيم المتغيرات الأصلية
+      const xOrig = model.c.map((_, j) => {
+        const s = model.signs[j] || "ge";
+        if (s === "ge") return vals[j] || 0;
+        if (s === "le") return -(vals[j] || 0);
+        return (vals[2 * j] || 0) - (vals[2 * j + 1] || 0);
+      });
+
+      const zRaw = sim.T[m][n];
+      const zVal = model.sense === "max" ? zRaw : -zRaw;
+
+      // فحص تعدد الحلول المثلى
+      let altOpt = false;
+      for (let j = 0; j < n; j++) {
+        if (!sim.basis.includes(j) && Math.abs(sim.T[m][j]) < 1e-6) altOpt = true;
+      }
+
+      const label = sim.degenerate
+        ? (altOpt ? "أمثل متعدد + متحلل" : "أمثل مع انحطاط (Degenerate)")
+        : (altOpt ? "حل أمثل متعدد (Alternative Optima)" : "حل أمثل فريد (Unique Optimal)");
+
+      return {
+        status: "optimal",
+        label,
+        message: `تم الوصول إلى الحل الأمثل خلال ${iters} تكراراً.`,
+        xOrig,
+        zVal,
+        names,
+        T: sim.T,
+        basis: sim.basis,
+        history,
+        iters
+      };
+    }
+
+    function solveAll() {
+      const model = readModel();
+      lastModel = model;
+      const res = solveTwoPhase(model);
+
+      document.getElementById("kpiStatus").textContent = res.label;
+      document.getElementById("kpiStatus").className = res.status === "optimal" ? "status-ok" : "status-err";
+      document.getElementById("kpiZ").textContent = res.status === "optimal" ? res.zVal.toFixed(4) : "—";
+      document.getElementById("kpiW").textContent = res.status === "optimal" ? res.zVal.toFixed(4) : "—";
+      document.getElementById("kpiIter").textContent = res.iters;
+      document.getElementById("diagBadge").textContent = res.label;
+
+      document.getElementById("diagnosisBox").innerHTML = `<strong>التشخيص الرياضي:</strong> ${res.message}`;
+
+      if (res.status === "optimal") {
+        const xStr = res.xOrig.map((v, i) => `x${i + 1}* = ${v.toFixed(4)}`).join("  |  ");
+        document.getElementById("solutionVectorBox").innerHTML = `<strong>متجه القرار الأمثل:</strong> ${xStr}  |  <strong>Z* = ${res.zVal.toFixed(4)}</strong>`;
+      } else {
+        document.getElementById("solutionVectorBox").innerHTML = `<span class="status-warn">لا يوجد متجه حل أمثل منتهٍ.</span>`;
+      }
+
+      // رسم الجداول
+      const tCont = document.getElementById("tableausContainer");
+      tCont.innerHTML = res.history.slice(-6).map(h => {
+        const cols = h.T[0].length - 1;
+        const headers = ["الأساس", ...Array.from({ length: cols }, (_, j) => `C${j + 1}`), "RHS"];
+        const rowsHtml = h.T.map((r, ri) => {
+          const isObj = ri === h.T.length - 1;
+          const label = isObj ? "cj - zj" : `R${ri + 1} (x_b=${h.basis[ri]})`;
+          const cells = r.map((val, ci) => {
+            const isPivot = (ri === h.leaveRow && ci === h.enterCol);
+            return `<td class="${isPivot ? "pivot-cell" : ""}">${Number(val).toFixed(2)}</td>`;
+          }).join("");
+          return `<tr><th>${label}</th>${cells}</tr>`;
+        }).join("");
+        return `<div class="tableau-box"><strong>${h.phase} — تكرار ${h.iter}:</strong> ${h.note}<table><thead><tr>${headers.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+      }).join("");
+
+      renderDualAndSensitivity(model, res);
+      renderGraph(model, res);
+    }
+
+    function renderDualAndSensitivity(model, res) {
+      const dualSense = model.sense === "max" ? "تدنئة (Minimize W)" : "تعظيم (Maximize W)";
+      const dualObj = model.constraints.map((k, i) => `${k.rhs} y${i + 1}`).join(" + ") || "0";
+      const dualCons = model.c.map((cj, j) => {
+        const lhs = model.constraints.map((k, i) => `${k.a[j]} y${i + 1}`).join(" + ");
+        const rel = model.sense === "max" ? "≥" : "≤";
+        return `<li>${lhs} ${rel} ${cj}</li>`;
+      }).join("");
+      document.getElementById("dualFormBox").innerHTML = `
+        <strong>صياغة النموذج الثنائي:</strong> ${dualSense} W = ${dualObj}
+        <ul style="margin:6px 0 0;">${dualCons}</ul>
+      `;
+
+      if (res.status !== "optimal") {
+        document.getElementById("shadowPricesBox").innerHTML = "";
+        document.getElementById("reducedCostsBox").innerHTML = "";
+        document.getElementById("rhsRangeBox").innerHTML = "";
+        return;
+      }
+
+      const slackRows = model.constraints.map((k, i) => {
+        const lhs = k.a.reduce((acc, aj, j) => acc + aj * res.xOrig[j], 0);
+        const diff = k.rhs - lhs;
+        const binding = Math.abs(diff) < 1e-3;
+        return `<tr><td>قيد ${i + 1} (${k.sign} ${k.rhs})</td><td>${lhs.toFixed(3)}</td><td>${diff.toFixed(3)}</td><td>${binding ? "مشبع (Binding)" : "فائض/نقص"}</td></tr>`;
+      }).join("");
+      document.getElementById("shadowPricesBox").innerHTML = `
+        <div class="tableau-box">
+          <strong>حالة القيود والقيم الهامشية (Slack / Surplus):</strong>
+          <table><thead><tr><th>القيد</th><th>المتحقق</th><th>الفرق</th><th>الحالة</th></tr></thead><tbody>${slackRows}</tbody></table>
+        </div>
+      `;
+
+      const rcRows = res.xOrig.map((v, j) => {
+        const rc = res.T[res.T.length - 1][j];
+        return `<tr><td>x${j + 1}</td><td>${v.toFixed(3)}</td><td>${Number(rc || 0).toFixed(3)}</td></tr>`;
+      }).join("");
+      document.getElementById("reducedCostsBox").innerHTML = `
+        <div class="tableau-box">
+          <strong>التكاليف المختزلة (Reduced Costs):</strong>
+          <table><thead><tr><th>المتغير</th><th>القيمة المثلى</th><th>التكلفة المختزلة</th></tr></thead><tbody>${rcRows}</tbody></table>
+        </div>
+      `;
+    }
+
+    function intersect(a1, b1, c1, a2, b2, c2) {
       const det = a1 * b2 - a2 * b1;
       if (Math.abs(det) < 1e-9) return null;
       return [(c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det];
     }
 
-    function solveLP() {
-      const objType = document.getElementById("objType").value;
-      const c = document.getElementById("objCoeffs").value.split(",").map(v => Number(v.trim()));
-      const constraints = parseConstraints(document.getElementById("constraintsInput").value);
+    function renderGraph(model, res) {
+      const canvas = document.getElementById("graphCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const nVars = c.length;
-      const lines = constraints.map(k => ({ a: k.coeffs[0] || 0, b: k.coeffs[1] || 0, sign: k.sign, rhs: k.rhs }));
-      const allLines = [
+      if (model.n !== 2) {
+        document.getElementById("verticesBox").innerHTML = "الرسم البياني المباشر متاح لحالة متغيرين (n = 2).";
+        return;
+      }
+
+      const lines = model.constraints.map(k => ({ a: k.a[0], b: k.a[1], sign: k.sign, rhs: k.rhs }));
+      const bounds = [
         ...lines,
-        { a: 1, b: 0, sign: ">=", rhs: 0 },
-        { a: 0, b: 1, sign: ">=", rhs: 0 }
+        { a: 1, b: 0, sign: model.signs[0] === "le" ? "<=" : ">=", rhs: 0 },
+        { a: 0, b: 1, sign: model.signs[1] === "le" ? "<=" : ">=", rhs: 0 }
       ];
 
-      const vertices = [];
-      if (nVars === 2) {
-        for (let i = 0; i < allLines.length; i++) {
-          for (let j = i + 1; j < allLines.length; j++) {
-            const pt = intersectLines(allLines[i].a, allLines[i].b, allLines[i].rhs, allLines[j].a, allLines[j].b, allLines[j].rhs);
-            if (!pt) continue;
-            const [x, y] = pt;
-            if (x < -1e-6 || y < -1e-6) continue;
-            const feasible = lines.every(k => {
-              const lhs = k.a * x + k.b * y;
-              if (k.sign === "<=") return lhs <= k.rhs + 1e-6;
-              if (k.sign === ">=") return lhs >= k.rhs - 1e-6;
-              return Math.abs(lhs - k.rhs) <= 1e-6;
-            });
-            if (feasible) {
-              const dup = vertices.some(v => Math.hypot(v.x - x, v.y - y) < 1e-5);
-              if (!dup) vertices.push({ x: Math.max(0, x), y: Math.max(0, y) });
-            }
+      const verts = [];
+      for (let i = 0; i < bounds.length; i++) {
+        for (let j = i + 1; j < bounds.length; j++) {
+          const pt = intersect(bounds[i].a, bounds[i].b, bounds[i].rhs, bounds[j].a, bounds[j].b, bounds[j].rhs);
+          if (!pt) continue;
+          const [x, y] = pt;
+          if (!isFinite(x) || !isFinite(y)) continue;
+          const ok = bounds.every(b => {
+            const lhs = b.a * x + b.b * y;
+            if (b.sign === "<=") return lhs <= b.rhs + 1e-5;
+            if (b.sign === ">=") return lhs >= b.rhs - 1e-5;
+            return Math.abs(lhs - b.rhs) <= 1e-5;
+          });
+          if (ok && !verts.some(v => Math.hypot(v.x - x, v.y - y) < 1e-4)) {
+            verts.push({ x, y, z: model.c[0] * x + model.c[1] * y });
           }
         }
       }
 
-      let best = null;
-      vertices.forEach(v => {
-        const z = (c[0] || 0) * v.x + (c[1] || 0) * v.y;
-        v.z = z;
-        if (!best) best = v;
-        else if (objType === "max" ? z > best.z : z < best.z) best = v;
-      });
+      const maxX = Math.max(10, ...verts.map(v => Math.abs(v.x) * 1.35), ...lines.map(l => l.a ? Math.abs(l.rhs / l.a) : 0));
+      const maxY = Math.max(10, ...verts.map(v => Math.abs(v.y) * 1.35), ...lines.map(l => l.b ? Math.abs(l.rhs / l.b) : 0));
+      const pad = 48;
+      const toPx = (x, y) => [pad + ((x + maxX * 0.15) / (maxX * 1.15)) * (canvas.width - pad * 1.5), canvas.height - pad - ((y + maxY * 0.15) / (maxY * 1.15)) * (canvas.height - pad * 1.5)];
 
-      const econEl = document.getElementById("econSummary");
-      if (best) {
-        const slackRows = lines.map((k, idx) => {
-          const lhs = k.a * best.x + k.b * best.y;
-          const diff = +(k.rhs - lhs).toFixed(3);
-          const binding = Math.abs(diff) < 1e-3;
-          return `<tr><td>قيد ${idx + 1}</td><td>${k.rhs}</td><td>${lhs.toFixed(3)}</td><td>${diff}</td><td>${binding ? "مشبع (Binding)" : "فائض"}</td></tr>`;
-        }).join("");
+      // محاور
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.2;
+      const [ox, oy] = toPx(0, 0);
+      ctx.beginPath(); ctx.moveTo(pad, oy); ctx.lineTo(canvas.width - 15, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, 15); ctx.lineTo(ox, canvas.height - pad); ctx.stroke();
 
-        econEl.innerHTML = `
-          <p class="msg-ok">الحل الأمثل: x₁ = ${best.x.toFixed(3)} ، x₂ = ${best.y.toFixed(3)} ، القيمة المثلى Z* = ${best.z.toFixed(3)}</p>
-          <table>
-            <thead><tr><th>القيد</th><th>المتاح (RHS)</th><th>المستخدم</th><th>الفائض/النقص</th><th>الحالة الاقتصادية</th></tr></thead>
-            <tbody>${slackRows}</tbody>
-          </table>
-        `;
-      } else {
-        econEl.innerHTML = `<p class="msg-err">تعذر إيجاد منطقة ممكنة محدودة بالمدخلات الحالية.</p>`;
-      }
-
-      const vHtml = vertices.length
-        ? `<table><thead><tr><th>الرأس</th><th>x₁</th><th>x₂</th><th>Z</th></tr></thead><tbody>` +
-          vertices.map((v, i) => `<tr><td>R${i + 1}</td><td>${v.x.toFixed(2)}</td><td>${v.y.toFixed(2)}</td><td>${v.z.toFixed(2)}</td></tr>`).join("") +
-          `</tbody></table>`
-        : "";
-      document.getElementById("verticesTable").innerHTML = vHtml;
-
-      drawGraph(lines, vertices, best);
-
-      document.getElementById("simplexDetails").innerHTML = `
-        <p>عدد المتغيرات القرارية: <strong>${nVars}</strong> | عدد القيود: <strong>${lines.length}</strong></p>
-        <p>الطريقة المطبقة: تحويل القيود (≤ بإضافة متغير راكد <em>s</em>، ≥ بطرح فائض <em>e</em> وإضافة اصطناعي <em>a</em> للمرحلة الأولى).</p>
-        <p>الحالة: ${best ? "حل أمثل منتهٍ متوافق مع تحليل الرؤوس." : "يُرجى مراجعة القيود."}</p>
-      `;
-
-      const dualType = objType === "max" ? "تدنئة (Minimize W)" : "تعظيم (Maximize W)";
-      const dualObj = lines.map((k, i) => `${k.rhs}·y${i + 1}`).join(" + ") || "0";
-      document.getElementById("dualDetails").innerHTML = `
-        <p><strong>هدف النموذج الثنائي:</strong> ${dualType} W = ${dualObj}</p>
-        <p><strong>التفسير:</strong> تمثل <em>yᵢ</em> أسعار الظل (Shadow Prices) للقيود المقابلة.</p>
-      `;
-    }
-
-    function drawGraph(lines, vertices, best) {
-      const canvas = document.getElementById("lpCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const pad = 45;
-      const maxX = Math.max(10, ...vertices.map(v => v.x * 1.3), ...lines.map(l => l.a ? l.rhs / l.a : 0));
-      const maxY = Math.max(10, ...vertices.map(v => v.y * 1.3), ...lines.map(l => l.b ? l.rhs / l.b : 0));
-      const scaleX = (canvas.width - pad * 2) / maxX;
-      const scaleY = (canvas.height - pad * 2) / maxY;
-
-      const toPx = (x, y) => [pad + x * scaleX, canvas.height - pad - y * scaleY];
-
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(pad, pad);
-      ctx.lineTo(pad, canvas.height - pad);
-      ctx.lineTo(canvas.width - pad, canvas.height - pad);
-      ctx.stroke();
-
-      if (vertices.length >= 3) {
-        const center = vertices.reduce((acc, v) => ({ x: acc.x + v.x / vertices.length, y: acc.y + v.y / vertices.length }), { x: 0, y: 0 });
-        const sorted = [...vertices].sort((a, b) => Math.atan2(a.y - center.y, a.x - center.x) - Math.atan2(b.y - center.y, b.x - center.x));
-        ctx.fillStyle = "rgba(13, 148, 136, 0.18)";
+      // تظليل المنطقة الممكنة
+      if (verts.length >= 3) {
+        const cx = verts.reduce((s, v) => s + v.x, 0) / verts.length;
+        const cy = verts.reduce((s, v) => s + v.y, 0) / verts.length;
+        const sorted = [...verts].sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+        ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
         ctx.beginPath();
-        sorted.forEach((v, i) => {
-          const [px, py] = toPx(v.x, v.y);
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        });
-        ctx.closePath();
-        ctx.fill();
+        sorted.forEach((v, i) => { const [px, py] = toPx(v.x, v.y); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.closePath(); ctx.fill();
       }
 
-      const colors = ["#0f4c81", "#b45309", "#7c3aed", "#be123c"];
+      // خطوط القيود
+      const palette = ["#38bdf8", "#f59e0b", "#a78bfa", "#fb7185", "#34d399"];
       lines.forEach((l, idx) => {
-        ctx.strokeStyle = colors[idx % colors.length];
+        ctx.strokeStyle = palette[idx % palette.length];
         ctx.lineWidth = 2;
         ctx.beginPath();
         if (Math.abs(l.b) > 1e-6) {
-          const [x1, y1] = toPx(0, l.rhs / l.b);
+          const [x1, y1] = toPx(-maxX * 0.15, (l.rhs - l.a * (-maxX * 0.15)) / l.b);
           const [x2, y2] = toPx(maxX, (l.rhs - l.a * maxX) / l.b);
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
+          ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
         } else if (Math.abs(l.a) > 1e-6) {
-          const [x1, y1] = toPx(l.rhs / l.a, 0);
+          const [x1, y1] = toPx(l.rhs / l.a, -maxY * 0.15);
           const [x2, y2] = toPx(l.rhs / l.a, maxY);
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
+          ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
         }
         ctx.stroke();
       });
 
-      vertices.forEach(v => {
+      // الرؤوس
+      verts.forEach((v, i) => {
         const [px, py] = toPx(v.x, v.y);
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "12px sans-serif";
+        ctx.fillText(`V${i + 1}(${v.x.toFixed(1)},${v.y.toFixed(1)})`, px + 7, py - 6);
       });
 
-      if (best) {
-        const [px, py] = toPx(best.x, best.y);
-        ctx.strokeStyle = "#dc2626";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(px, py, 8, 0, Math.PI * 2);
-        ctx.stroke();
+      // الحل الأمثل
+      if (res.status === "optimal") {
+        const [px, py] = toPx(res.xOrig[0], res.xOrig[1]);
+        ctx.strokeStyle = "#f43f5e";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.stroke();
       }
+
+      document.getElementById("verticesBox").innerHTML = `
+        <strong>الرؤوس الممكنة المكتشفة (${verts.length}):</strong>
+        <table><thead><tr><th>الرأس</th><th>x₁</th><th>x₂</th><th>Z</th></tr></thead><tbody>
+        ${verts.map((v, i) => `<tr><td>V${i + 1}</td><td>${v.x.toFixed(3)}</td><td>${v.y.toFixed(3)}</td><td>${v.z.toFixed(3)}</td></tr>`).join("")}
+        </tbody></table>
+      `;
     }
+
+    function solveTransportation() {
+      const supply = document.getElementById("supplyInput").value.split(",").map(Number);
+      const demand = document.getElementById("demandInput").value.split(",").map(Number);
+      const cost = document.getElementById("costMatrixInput").value.trim().split(/
+?
+/).map(r => r.split(",").map(Number));
+      const m = supply.length, n = demand.length;
+      const s = [...supply], d = [...demand];
+      const alloc = Array.from({ length: m }, () => Array(n).fill(0));
+      let i = 0, j = 0, total = 0;
+      while (i < m && j < n) {
+        const x = Math.min(s[i], d[j]);
+        alloc[i][j] = x;
+        total += x * (cost[i]?.[j] || 0);
+        s[i] -= x; d[j] -= x;
+        if (s[i] === 0) i++; else j++;
+      }
+      document.getElementById("transportOutput").innerHTML = `
+        <div class="status-ok">تكلفة ابتدائية (Northwest Corner): ${total}</div>
+        <table><thead><tr><th>مصدر</th>${demand.map((_, j) => `<th>وجهة ${j + 1}</th>`).join("")}</tr></thead><tbody>
+        ${alloc.map((r, ri) => `<tr><th>S${ri + 1}</th>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}
+        </tbody></table>
+      `;
+    }
+
+    function solveAssignment() {
+      const mat = document.getElementById("assignInput").value.trim().split(/
+?
+/).map(r => r.split(",").map(Number));
+      const n = mat.length;
+      // بحث تام للمصفوفات الصغيرة (≤ 7) أو إسناد سريع
+      let bestCost = Infinity, bestPerm = [];
+      const used = Array(n).fill(false), cur = [];
+      function dfs(row, sum) {
+        if (sum >= bestCost) return;
+        if (row === n) { bestCost = sum; bestPerm = [...cur]; return; }
+        for (let c = 0; c < n; c++) {
+          if (!used[c]) { used[c] = true; cur.push(c); dfs(row + 1, sum + (mat[row][c] || 0)); cur.pop(); used[c] = false; }
+        }
+      }
+      dfs(0, 0);
+      document.getElementById("assignOutput").innerHTML = `
+        <div class="status-ok">أقل تكلفة إجمالية للتعيين: ${bestCost}</div>
+        <p>${bestPerm.map((c, r) => `عامل ${r + 1} ← مهمة ${c + 1} (${mat[r][c]})`).join(" | ")}</p>
+      `;
+    }
+
+    function solveNetworks() {
+      const lines = document.getElementById("edgesInput").value.trim().split(/
+?
+/).map(l => l.split(",").map(x => x.trim()));
+      const src = document.getElementById("srcNode").value.trim();
+      const dst = document.getElementById("dstNode").value.trim();
+      const nodes = new Set([src, dst]);
+      const edges = lines.filter(x => x.length >= 3).map(([u, v, w]) => {
+        nodes.add(u); nodes.add(v);
+        return { u, v, w: Number(w) || 0 };
+      });
+
+      // Dijkstra
+      const dist = {};
+      nodes.forEach(n => dist[n] = Infinity);
+      dist[src] = 0;
+      for (let k = 0; k < nodes.size; k++) {
+        edges.forEach(e => { if (dist[e.u] + e.w < dist[e.v]) dist[e.v] = dist[e.u] + e.w; });
+      }
+
+      // Edmonds-Karp Max Flow
+      const cap = {};
+      edges.forEach(e => {
+        cap[e.u] = cap[e.u] || {};
+        cap[e.v] = cap[e.v] || {};
+        cap[e.u][e.v] = (cap[e.u][e.v] || 0) + e.w;
+        cap[e.v][e.u] = cap[e.v][e.u] || 0;
+      });
+      let flow = 0;
+      while (true) {
+        const parent = {};
+        const q = [src];
+        parent[src] = null;
+        while (q.length && !(dst in parent)) {
+          const u = q.shift();
+          Object.keys(cap[u] || {}).forEach(v => {
+            if (!(v in parent) && cap[u][v] > 0) { parent[v] = u; q.push(v); }
+          });
+        }
+        if (!(dst in parent)) break;
+        let aug = Infinity;
+        for (let v = dst; v !== src; v = parent[v]) aug = Math.min(aug, cap[parent[v]][v]);
+        for (let v = dst; v !== src; v = parent[v]) { cap[parent[v]][v] -= aug; cap[v][parent[v]] += aug; }
+        flow += aug;
+      }
+
+      document.getElementById("networkOutput").innerHTML = `
+        <div class="status-ok">أقصر مسافة من ${src} إلى ${dst}: ${isFinite(dist[dst]) ? dist[dst] : "غير متصل"}</div>
+        <div class="status-ok">أقصى تدفق (Max-Flow) من ${src} إلى ${dst}: ${flow}</div>
+      `;
+    }
+
+    function solveIntegerLP() {
+      const model = lastModel || readModel();
+      if (model.n > 3) {
+        document.getElementById("integerOutput").innerHTML = '<span class="status-warn">لضمان السرعة في المتصفح، يُنصح بـ n ≤ 3 في Branch & Bound.</span>';
+        return;
+      }
+      let bestZ = model.sense === "max" ? -Infinity : Infinity;
+      let bestX = null;
+      const bounds = model.constraints.map(k => ({ a: k.a, sign: k.sign, rhs: k.rhs }));
+      const maxDom = 15;
+      const cur = [];
+      function dfs(idx) {
+        if (idx === model.n) {
+          const ok = bounds.every(b => {
+            const lhs = b.a.reduce((s, aj, j) => s + aj * cur[j], 0);
+            if (b.sign === "<=") return lhs <= b.rhs + 1e-6;
+            if (b.sign === ">=") return lhs >= b.rhs - 1e-6;
+            return Math.abs(lhs - b.rhs) <= 1e-6;
+          });
+          if (!ok) return;
+          const z = model.c.reduce((s, cj, j) => s + cj * cur[j], 0);
+          if (model.sense === "max" ? z > bestZ : z < bestZ) { bestZ = z; bestX = [...cur]; }
+          return;
+        }
+        const start = model.signs[idx] === "free" ? -maxDom : (model.signs[idx] === "le" ? -maxDom : 0);
+        const end = model.signs[idx] === "le" ? 0 : maxDom;
+        for (let v = start; v <= end; v++) { cur.push(v); dfs(idx + 1); cur.pop(); }
+      }
+      dfs(0);
+      document.getElementById("integerOutput").innerHTML = bestX
+        ? `<div class="status-ok">الحل الصحيح الأمثل: (${bestX.map((v, i) => `x${i + 1}=${v}`).join(", ")}) · Z* = ${bestZ}</div>`
+        : `<div class="status-err">لم يُعثر على حل صحيح ضمن المجال [${-maxDom}, ${maxDom}].</div>`;
+    }
+
+    // تهيئة أولية
+    renderVarSignControls();
+    addConstraintRow("1, 2", "<=", "8");
+    addConstraintRow("2, 1", "<=", "10");
+    solveAll();
+    solveTransportation();
+    solveAssignment();
+    solveNetworks();
   </script>
 </body>
 </html>
