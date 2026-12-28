@@ -954,6 +954,10 @@ window.ExtraModules = {
     return flow;
   }
 };
+  function getVerifyUrl() {
+  const fromInput = backendInput ? backendInput.value.trim() : "";
+  return fromInput || DEFAULT_VERIFY_URL;
+}
 
 </script>
 <script>
