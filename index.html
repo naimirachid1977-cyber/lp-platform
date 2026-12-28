@@ -1085,3 +1085,21 @@ window.ExtraModules = {
 
 index-standalone-v2.html
 Affichage de index-standalone-v2.html.
+const DEFAULT_VERIFY_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const isAdminView = new URLSearchParams(window.location.search).get("admin") === "1";
+
+const backendInput = document.getElementById("backendUrlInput"); // استبدل بالـ id الفعلي للحقل
+const backendFieldWrap = backendInput ? backendInput.closest(".field, .form-group, div") : null;
+
+if (backendInput && !backendInput.value.trim()) {
+  backendInput.value = DEFAULT_VERIFY_URL;
+}
+
+if (backendFieldWrap) {
+  backendFieldWrap.style.display = isAdminView ? "" : "none";
+}
+
+
+
+
+
