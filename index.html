@@ -612,4 +612,12 @@ window.ECON_AXES = [
       }
     ]
   }
+          <script id="lectures-data" type="application/json">
+[
+  {"title": "المحاضرة 1", "body": "نص مختصر"}
+]
+</script>
+<script>
+  const lectures = JSON.parse(document.getElementById('lectures-data').textContent);
+</script>
 ];
