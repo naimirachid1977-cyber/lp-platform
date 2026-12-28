@@ -1115,7 +1115,15 @@ if (backendFieldWrap) {
 </script>
 </body>
 </html>
-
+<style>
+  .modal-backdrop, .backdrop, .blur-overlay, [class*="backdrop"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  body * {
+    filter: none !important;
+  }
+</style>
 
 
 
