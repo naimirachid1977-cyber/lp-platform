@@ -1102,7 +1102,19 @@ if (backendInput && !backendInput.value.trim()) {
 if (backendFieldWrap) {
   backendFieldWrap.style.display = isAdminView ? "" : "none";
 }
-
+</script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('div,section,dialog').forEach(el => {
+      if (el.innerText && el.innerText.includes('بوابة الدخول والاشتراك')) {
+        el.remove();
+      }
+    });
+    document.body.style.overflow = 'auto';
+  });
+</script>
+</body>
+</html>
 
 
 
