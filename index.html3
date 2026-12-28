@@ -1,0 +1,54 @@
+window.ExtraModules = {
+  solveTransportation(supply, demand, cost) {
+    const s = [...supply], d = [...demand];
+    const m = s.length, n = d.length;
+    const alloc = Array.from({ length: m }, () => Array(n).fill(0));
+    let i = 0, j = 0, total = 0;
+    while (i < m && j < n) {
+      const x = Math.min(s[i], d[j]);
+      alloc[i][j] = x;
+      total += x * (cost[i]?.[j] || 0);
+      s[i] -= x; d[j] -= x;
+      if (s[i] === 0) i++; else j++;
+    }
+    return { alloc, total };
+  },
+  solveAssignment(mat) {
+    const n = mat.length;
+    let bestCost = Infinity, bestPerm = [];
+    const used = Array(n).fill(false), cur = [];
+    function dfs(r, sum) {
+      if (sum >= bestCost) return;
+      if (r === n) { bestCost = sum; bestPerm = [...cur]; return; }
+      for (let c = 0; c < n; c++) {
+        if (!used[c]) { used[c] = true; cur.push(c); dfs(r + 1, sum + (mat[r][c] || 0)); cur.pop(); used[c] = false; }
+      }
+    }
+    dfs(0, 0);
+    return { bestCost, bestPerm };
+  },
+  maxFlow(edges, src, dst) {
+    const cap = {};
+    edges.forEach(([u, v, w]) => {
+      cap[u] = cap[u] || {}; cap[v] = cap[v] || {};
+      cap[u][v] = (cap[u][v] || 0) + Number(w || 0);
+      cap[v][u] = cap[v][u] || 0;
+    });
+    let flow = 0;
+    while (true) {
+      const parent = { [src]: null }, q = [src];
+      while (q.length && !(dst in parent)) {
+        const u = q.shift();
+        Object.keys(cap[u] || {}).forEach((v) => {
+          if (!(v in parent) && cap[u][v] > 0) { parent[v] = u; q.push(v); }
+        });
+      }
+      if (!(dst in parent)) break;
+      let aug = Infinity;
+      for (let v = dst; v !== src; v = parent[v]) aug = Math.min(aug, cap[parent[v]][v]);
+      for (let v = dst; v !== src; v = parent[v]) { cap[parent[v]][v] -= aug; cap[v][parent[v]] += aug; }
+      flow += aug;
+    }
+    return flow;
+  }
+};
