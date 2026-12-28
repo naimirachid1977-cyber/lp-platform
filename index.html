@@ -1085,64 +1085,17 @@ window.ExtraModules = {
 
 </script>
 </body>
-</html>
 <script>
 (() => {
-  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbykKoGvQwbgL7yo20Wy8L9C31x6BNzBcNBzxVQHgpOPQD2XAUiJIaqFf3QJGLap4CSARQ/exec";
-  const params = new URLSearchParams(window.location.search);
-  const isAdminView = params.get("admin") === "1";
-
-  const backendInput = document.getElementById("backendUrlInput");
-  const backendFieldWrap = backendInput ? backendInput.closest(".field, .form-group, div") : null;
-
-  if (backendInput && !backendInput.value.trim()) {
-    backendInput.value = BACKEND_URL;
-  }
-  if (backendFieldWrap) {
-    backendFieldWrap.style.display = isAdminView ? "" : "none";
-  }
-
-  if (!isAdminView) return;
-
-  const host = backendFieldWrap ? backendFieldWrap.parentElement : document.body;
-  if (!host || document.getElementById("lpAdminExtendPanel")) return;
-
-  const panel = document.createElement("div");
-  panel.id = "lpAdminExtendPanel";
-  panel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #334155;border-radius:10px;background:#0b1220;color:#e6edf7;font-size:13px;";
-  panel.innerHTML = `
-    <div style="font-weight:700;margin-bottom:8px;color:#38bdf8;">إدارة الاشتراكات والتمديد</div>
-    <input id="lpAdmKey" type="password" placeholder="مفتاح الإدارة (ADMIN_KEY)" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid #334155;background:#162238;color:#fff;">
-    <div style="display:flex;gap:8px;">
-      <input id="lpAdmDays" type="number" value="30" min="1" style="width:85px;padding:8px;border-radius:8px;border:1px solid #334155;background:#162238;color:#fff;">
-      <button id="lpAdmExtendBtn" type="button" style="flex:1;padding:8px;border:0;border-radius:8px;background:#10b981;color:#062016;font-weight:700;cursor:pointer;">تمديد الاشتراك</button>
-    </div>
-    <div id="lpAdmStatus" style="margin-top:8px;color:#fbbf24;min-height:18px;"></div>
-  `;
-  host.appendChild(panel);
-
-  document.getElementById("lpAdmExtendBtn").addEventListener("click", async () => {
-    const matriculeEl = document.querySelector('input[id*="matricule" i], input[name*="matricule" i], input[placeholder*="Matricule" i]');
-    const matricule = matriculeEl ? matriculeEl.value.trim() : "";
-    const key = document.getElementById("lpAdmKey").value.trim();
-    const days = Number(document.getElementById("lpAdmDays").value || 30);
-    const statusEl = document.getElementById("lpAdmStatus");
-
-    if (!matricule || !key) {
-      statusEl.textContent = "أدخل رقم التسجيل ومفتاح الإدارة.";
-      return;
-    }
-
-    statusEl.textContent = "جاري التمديد...";
-    try {
-      const url = `${BACKEND_URL}?action=extend&matricule=${encodeURIComponent(matricule)}&days=${encodeURIComponent(days)}&key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, { cache: "no-store" });
-      const data = await res.json();
-      statusEl.textContent = data.ok ? `تم التمديد حتى ${data.expiry}` : (data.error || "فشل التمديد");
-    } catch {
-      statusEl.textContent = "تعذر الاتصال بـ Apps Script.";
-    }
-  });
+  const gate = document.getElementById("lpAuthGate") || document.querySelector('[id*="auth" i][id*="gate" i]');
+  if (gate) gate.remove();
+  document.documentElement.style.overflow = "auto";
+  document.body.style.overflow = "auto";
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      if (/auth|session|matricule|sub|lp_/i.test(k)) localStorage.removeItem(k);
+    });
+  } catch (_) {}
 })();
 </script>
 </body>
