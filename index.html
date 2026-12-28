@@ -1121,6 +1121,31 @@ window.ExtraModules = {
 })();
 </script>
 </body>
+<script>
+(() => {
+  const bypass = () => {
+    window.LP_OPEN_ACCESS = true;
+    window.checkAuth = () => true;
+    window.verifyStudent = () => Promise.resolve({ ok: true, allowed: true, status: "active" });
+
+    document.querySelectorAll('#lpAuthGate, [id*="auth" i][id*="gate" i], [id*="paywall" i], .auth-gate, .gate-overlay, .modal, .backdrop, .overlay').forEach((el) => {
+      const txt = (el.textContent || "");
+      if (el.id === "lpAuthGate" || /اشتراك|matricule|بوابة|دخول|verify|subscription|expired|not_found/i.test(txt)) {
+        el.remove();
+      }
+    });
+
+    document.documentElement.style.cssText += ";overflow:auto!important;";
+    document.body.style.cssText += ";overflow:auto!important;pointer-events:auto!important;";
+    try { localStorage.setItem("lp_open_access", "1"); } catch (_) {}
+  };
+
+  bypass();
+  document.addEventListener("DOMContentLoaded", bypass);
+  window.addEventListener("load", bypass);
+  new MutationObserver(bypass).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </html>
 </html>
 
