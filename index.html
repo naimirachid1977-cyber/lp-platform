@@ -1102,5 +1102,25 @@ window.ExtraModules = {
 </html>
 
 </body>
+<script>
+(() => {
+  const unlock = () => {
+    document.querySelectorAll('#lpAuthGate, [id*="auth" i][id*="gate" i], .auth-gate, .gate-overlay, .modal, .backdrop, .overlay').forEach((el) => {
+      const txt = (el.textContent || "");
+      if (el.id === "lpAuthGate" || /اشتراك|matricule|بوابة|دخول|verify|subscription/i.test(txt)) {
+        el.remove();
+      }
+    });
+    document.documentElement.style.overflow = "auto";
+    document.body.style.overflow = "auto";
+    document.body.style.pointerEvents = "auto";
+    try { localStorage.setItem("lp_open_access", "1"); } catch (_) {}
+  };
+  unlock();
+  new MutationObserver(unlock).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
 </html>
 
