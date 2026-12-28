@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -97,9 +96,112 @@ canvas { width: 100%; background: #08101e; border: 1px solid var(--border); bord
   th { background: #f1f5f9; color: #000; }
 }
 
+
+/* Subscription & Matricule Gate Overlay */
+#accessGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at top right, #17294a 0%, #070d18 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.gate-card {
+  width: 100%;
+  max-width: 470px;
+  background: rgba(22, 34, 56, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.gate-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gate-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.gate-head small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.8rem;
+}
+.gate-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: rgba(11, 18, 32, 0.75);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 14px;
+}
+.gate-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.gate-status {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  min-height: 22px;
+}
+.demo-pill {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--primary);
+}
+body.locked main.wrap,
+body.locked header.topbar .row.no-print button.accent {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
 </style>
 </head>
-<body>
+<body class="locked">
+
+  <div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-head">
+        <div class="brand-badge">LP</div>
+        <div>
+          <h2 id="gateTitle">بوابة الدخول والاشتراك — OR-Lab Pro</h2>
+          <small>تحقق برقم التسجيل (Matricule) وحالة الاشتراك قبل فتح المنصة</small>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label for="gateMatricule">رقم تسجيل الطالب (Matricule)</label>
+        <input id="gateMatricule" type="text" placeholder="مثال: 20243104512" autocomplete="off" />
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label for="gateEndpoint">رابط التحقق الخلفي (اختياري — Apps Script / Worker)</label>
+        <input id="gateEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="gate-actions">
+        <button type="button" onclick="unlockWithSubscription()">التحقق وفتح المنصة</button>
+        <button type="button" class="ghost" onclick="fillDemoMatricule()">تجربة رقم مفعّل</button>
+      </div>
+
+      <div id="gateStatus" class="gate-status"></div>
+
+      <div class="gate-note">
+        <strong>تنبيه معماري:</strong> في وضع الملف الثابت (GitHub Pages) يُعدّ هذا القفل تنظيمياً فقط لأن الكود يُحمّل في المتصفح. للحماية الفعلية التي تمنع قراءة الكود قبل الدفع، اربط حقل الرابط أعلاه بـ <code>Cloudflare Worker</code> أو <code>Google Apps Script</code> يتحقق من حالة الاشتراك في قاعدة البيانات.
+      </div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">LP</div>
@@ -854,8 +956,132 @@ window.ExtraModules = {
 };
 
 </script>
+<script>
+
+(function initSubscriptionGate() {
+  const DEMO_SUBSCRIPTIONS = {
+    "20243104512": { name: "طالب تجريبي (مشترك)", paid: true, expiresAt: "2027-06-30" },
+    "20243109999": { name: "طالب غير دافع", paid: false, expiresAt: "2026-01-01" }
+  };
+
+  const SESSION_KEY = "orlab_sub_session_v1";
+
+  function applyLockState(session) {
+    const gate = document.getElementById("accessGate");
+    const badge = document.getElementById("authBadge");
+    const wm = document.getElementById("watermark");
+    if (session && session.valid) {
+      document.body.classList.remove("locked");
+      if (gate) gate.style.display = "none";
+      if (badge) badge.textContent = `مشترك: ${session.matricule}`;
+      if (wm) {
+        wm.textContent = `Matricule: ${session.matricule} · اشتراك سارٍ حتى ${session.expiresAt || "—"}`;
+        wm.style.display = "block";
+      }
+      if (typeof runSolver === "function") runSolver();
+    } else {
+      document.body.classList.add("locked");
+      if (gate) gate.style.display = "flex";
+    }
+  }
+
+  window.fillDemoMatricule = function () {
+    const input = document.getElementById("gateMatricule");
+    if (input) input.value = "20243104512";
+  };
+
+  window.lockPlatformSession = function () {
+    sessionStorage.removeItem(SESSION_KEY);
+    applyLockState(null);
+  };
+
+  window.unlockWithSubscription = async function () {
+    const matricule = (document.getElementById("gateMatricule")?.value || "").trim();
+    const endpoint = (document.getElementById("gateEndpoint")?.value || "").trim();
+    const statusEl = document.getElementById("gateStatus");
+
+    if (!matricule) {
+      statusEl.innerHTML = '<span class="err">يرجى إدخال رقم التسجيل أولاً.</span>';
+      return;
+    }
+
+    statusEl.innerHTML = '<span class="demo-pill">جارٍ التحقق من الاشتراك...</span>';
+
+    if (endpoint) {
+      try {
+        const res = await fetch(`${endpoint}?matricule=${encodeURIComponent(matricule)}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data.active || !data.paid) {
+          statusEl.innerHTML = `<span class="err">${data.message || "الاشتراك غير مفعّل لهذا الرقم."}</span>`;
+          return;
+        }
+        const session = {
+          valid: true,
+          matricule,
+          name: data.name || "",
+          expiresAt: data.expiresAt || "سارٍ",
+          verifiedAt: new Date().toISOString()
+        };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        applyLockState(session);
+        return;
+      } catch (err) {
+        statusEl.innerHTML = `<span class="err">تعذّر الاتصال بخادم التحقق (${err.message}).</span>`;
+        return;
+      }
+    }
+
+    // وضع التحقق المحلي التجريبي (عند عدم ربط خادم خلفي)
+    const rec = DEMO_SUBSCRIPTIONS[matricule];
+    if (!rec) {
+      statusEl.innerHTML = '<span class="err">رقم التسجيل غير موجود في قائمة التجربة المحلية.</span>';
+      return;
+    }
+    if (!rec.paid) {
+      statusEl.innerHTML = `<span class="err">الطالب (${rec.name}) لم يسوّ دفع الاشتراك بعد.</span>`;
+      return;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    if (rec.expiresAt && rec.expiresAt < today) {
+      statusEl.innerHTML = `<span class="err">انتهى اشتراك الطالب بتاريخ ${rec.expiresAt}.</span>`;
+      return;
+    }
+
+    const session = {
+      valid: true,
+      matricule,
+      name: rec.name,
+      expiresAt: rec.expiresAt,
+      verifiedAt: new Date().toISOString()
+    };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    applyLockState(session);
+  };
+
+  // إضافة زر قفل الجلسة في الشريط العلوي
+  const topRow = document.querySelector("header.topbar .row.no-print");
+  if (topRow && !document.getElementById("lockSessionBtn")) {
+    const btn = document.createElement("button");
+    btn.id = "lockSessionBtn";
+    btn.type = "button";
+    btn.className = "ghost";
+    btn.textContent = "قفل الجلسة";
+    btn.onclick = window.lockPlatformSession;
+    topRow.insertBefore(btn, topRow.lastElementChild);
+  }
+
+  // التحقق من الجلسة الحالية عند التحميل
+  let existing = null;
+  try {
+    existing = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+  } catch (_) {}
+  applyLockState(existing);
+})();
+
+</script>
 </body>
 </html>
 
-index-standalone.html
-Affichage de index-standalone.html.
+index-standalone-v2.html
+Affichage de index-standalone-v2.html.
