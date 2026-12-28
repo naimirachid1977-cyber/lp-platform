@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مقدمة في العلوم الاقتصادية — المحاضرة 01 (النسخة الموسّعة)</title>
+  <title>مقدمة في العلوم الاقتصادية — السداسي الأول 2026–2027</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -15,7 +15,6 @@
       --accent-soft: rgba(56, 189, 248, 0.14);
       --ok: #22c55e;
       --warn: #f59e0b;
-      --danger: #ef4444;
       --border: rgba(148, 163, 184, 0.22);
     }
     * { box-sizing: border-box; }
@@ -24,40 +23,39 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: linear-gradient(180deg, #090e1c, #0f172a);
       color: var(--text);
-      line-height: 1.85;
+      line-height: 1.8;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 17, 32, 0.94);
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 22px;
+      padding: 12px 20px;
     }
     .header-top {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .brand strong { font-size: 1.1rem; }
     .badge {
       background: rgba(34, 197, 94, 0.16);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     nav {
-      max-width: 1120px;
-      margin: 12px auto 0;
+      max-width: 1180px;
+      margin: 10px auto 0;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -66,11 +64,10 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.15s ease;
+      font-size: 0.88rem;
     }
     nav button:hover, nav button.active {
       background: var(--accent);
@@ -79,115 +76,83 @@
       font-weight: 700;
     }
     .btn-ok { background: var(--ok); color: #052010; border: none; font-weight: 700; }
-    .btn-accent { background: var(--accent); color: #061224; border: none; font-weight: 700; }
-    main { max-width: 1120px; margin: 26px auto; padding: 0 18px 64px; }
+    main { max-width: 1180px; margin: 24px auto; padding: 0 18px 64px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
-    .hero {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.9));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .grid {
+    .layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
     }
-    .mini-card {
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .axis-list { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 112px; }
+    .axis-btn {
+      text-align: right;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .axis-btn.active, .axis-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+    .muted { color: var(--muted); }
+    .pill {
+      display: inline-block;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin-left: 6px;
     }
-    .mini-card h3 { margin-top: 0; color: var(--accent); font-size: 1.05rem; }
     .callout {
       border-right: 4px solid var(--accent);
       background: var(--accent-soft);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 8px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
-    .callout-warn {
-      border-right-color: var(--warn);
-      background: rgba(245, 158, 11, 0.12);
-    }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    h2 { margin: 0 0 12px; font-size: 1.25rem; color: #e2e8f0; }
-    h3 { margin: 12px 0 8px; font-size: 1.05rem; }
-    p { margin: 8px 0; }
-    .muted { color: var(--muted); }
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .pill {
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: right; vertical-align: top; }
+    th { background: var(--surface-2); }
+    details {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
     }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; vertical-align: top; }
-    th { background: var(--surface-2); color: #e2e8f0; }
-    .q-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .q-feedback { margin-top: 8px; font-weight: 600; font-size: 0.92rem; }
-    .ok-text { color: #86efac; }
-    .err-text { color: #fca5a5; }
-    textarea {
+    summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+    input[type="search"], textarea {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      font-size: 0.96rem;
-      line-height: 1.7;
+      padding: 10px 12px;
+      font-size: 0.95rem;
     }
-    details {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-    summary { cursor: pointer; font-weight: 700; color: var(--accent); }
-    .station-title {
-      background: rgba(56, 189, 248, 0.14);
-      color: #bae6fd;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      margin: 14px 0 8px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 16px;
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
-    }
+    .q-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
     @media print {
-      header, nav, .no-print { display: none !important; }
+      header, nav, .no-print, .axis-list { display: none !important; }
       body { background: #fff; color: #000; }
-      .card, .mini-card, .q-item, details { background: #fff; border-color: #cbd5e1; color: #000; }
-      .muted { color: #334155; }
+      .card, details, .q-item { background: #fff; border-color: #cbd5e1; color: #000; }
     }
   </style>
 </head>
@@ -195,391 +160,316 @@
   <header>
     <div class="header-top">
       <div class="brand">
-        <strong>مقدمة في العلوم الاقتصادية — المحاضرة 01</strong>
-        <span class="badge">وصول مباشر مفتوح</span>
+        <strong>مقدمة في العلوم الاقتصادية (13 محوراً)</strong>
+        <span class="badge">دخول مباشر مفتوح</span>
       </div>
-      <span class="muted">جامعة قاصدي مرباح ورقلة · FNTIC · د. نعيمي رشيد (2026)</span>
+      <span class="muted">جامعة ورقلة · FNTIC · د. نعيمي رشيد (2026–2027)</span>
     </div>
     <nav class="no-print">
-      <button class="active" data-tab="lecture">المحاضرة الموسّعة</button>
-      <button data-tab="syllabus">خريطة المقياس (13 محوراً)</button>
-      <button data-tab="tp">الأعمال الموجهة (TP 01)</button>
+      <button class="active" data-tab="axes">المحاور والمحاضرات</button>
+      <button data-tab="map">خريطة السداسي</button>
+      <button data-tab="evals">التقويمات والختام</button>
       <button data-tab="glossary">قاموس المصطلحات</button>
-      <button data-tab="quiz">اختبار ذاتي (6 أسئلة)</button>
+      <button data-tab="quiz">اختبار شامل</button>
       <button data-tab="notes">ملاحظاتي وطباعة</button>
     </nav>
   </header>
 
   <main>
-    <!-- 1. المحاضرة الموسّعة -->
-    <section id="lecture" class="panel active">
-      <div class="card hero">
-        <h1>طبيعة علم الاقتصاد (The Nature of Economics)</h1>
-        <p class="muted">الانتقال من مقاعد الثانوي إلى المدرج الجامعي هو بداية لتشكيل عقلية تحليلية ونقدية جديدة تفهم آليات اتخاذ القرار تحت ضغط الموارد، بعيداً عن الحفظ الجاف.</p>
-        <div class="meta-row">
-          <span class="pill">وحدة استكشافية</span>
-          <span class="pill">المعامل: 2</span>
-          <span class="pill">الرصيد: 3</span>
-          <span class="pill">سنة أولى رياضيات وإعلام آلي مطبقة في العلوم الإنسانية والاجتماعية</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>أولاً: الجذور اللغوية والتاريخية لمصطلح الاقتصاد (Oikonomos)</h2>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>1. الأصل اليوناني</h3>
-            <p>تعود كلمة اقتصاد (<em>Economy</em>) في جذورها إلى المصطلح اليوناني القديم <strong>Oikonomos</strong>، المكوّن من مقطعين:</p>
-            <ul>
-              <li><strong>Oikos:</strong> وتعني البيت أو المنزل.</li>
-              <li><strong>Nomos:</strong> وتعني القاعدة، القانون، أو الإدارة.</li>
-            </ul>
-          </div>
-          <div class="mini-card">
-            <h3>2. المعنى التاريخي الأصلي</h3>
-            <p>كان المعنى الحرفي والتاريخي هو <strong>«فن إدارة شؤون البيت»</strong>؛ فرب الأسرة يواجه تحدياً يومياً حقيقياً: كيف يلبي الاحتياجات المتعددة والمتجددة لأفراد أسرته (مأكل، مسكن، تعليم) في ظل دخل مادي محدود ووقت أسبوعي مقيد؟</p>
-          </div>
-          <div class="mini-card">
-            <h3>3. الامتداد إلى المجتمع والدولة</h3>
-            <p>الدولة والمجتمع والأسواق الكبرى ليست في جوهرها سوى <strong>«بيت كبير»</strong>؛ فالحكومات وصانعو القرار يواجهون التحدي ذاته على مستوى الوطن: كيفية إدارة الموارد المتاحة لتلبية حاجات المجتمع المتزايدة.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>ثانياً: التعريف الأكاديمي الحديث لعلم الاقتصاد (Economics)</h2>
-        <div class="callout">
-          <strong>التعريف الإجرائي:</strong> يُعرَّف علم الاقتصاد بمعناه الحديث بأنه <em>«دراسة كيفية إدارة المجتمع لموارده»</em> بهدف تحقيق أعلى كفاءة ممكنة في إنتاج وتوزيع السلع والخدمات.
-        </div>
-        <p><strong>الاقتصاد كعلم خيارات وحوافز:</strong> الاقتصاد ليس مجرد مجموعة من الجداول الصماء أو الأرقام الحسابية، بل هو علم يسبر أغوار السلوك البشري: كيف يقرر الأفراد؟ وكيف يتخذون قراراتهم في ظل محدودية الموارد (الندرة)؟</p>
-      </div>
-
-      <div class="card">
-        <h2>ثالثاً: طبيعة التفكير الاقتصادي ومبدأ الحوافز</h2>
-        <p class="muted">يقوم التفكير الاقتصادي على ركيزتين أساسيتين تفسّران سلوك الأفراد والمؤسسات في الواقع اليومي:</p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>1. الرشد الاقتصادي (Rationality)</h3>
-            <p>افتراض أن الفاعل الاقتصادي (مستهلكاً كان أم منتجاً أم فرداً) يتصرف بوعي وعقلانية لتحقيق أقصى منفعة أو ربح ممكن في حدود إمكانياته المتاحة، معتمداً على <strong>موازنة دقيقة بين التكاليف والعوائد</strong>.</p>
-            <p class="muted">مثال: الطالب الرشيد يوازن بين ساعة إضافية للمراجعة قبل الامتحان وساعة للراحة، ليختار ما يعظّم نتيجته النهائية.</p>
-          </div>
-          <div class="mini-card">
-            <h3>2. الاستجابة للحوافز (People Respond to Incentives)</h3>
-            <p>الحافز (<em>Incentive</em>) هو كل ما يُشجع الشخص أو يدفعه للقيام بفعل ما (حافز إيجابي كمكافأة، أو سلبي كتكلفة إضافية). حين تتغير التكاليف أو الفوائد، تتغير فوراً قرارات البشر وسلوكياتهم.</p>
-            <div class="callout callout-warn">
-              <strong>القاعدة الذهبية:</strong> إذا أردت أن تفهم لماذا يتصرف الناس بهذه الطريقة، ابحث عن الحافز الكامن وراء قراراتهم.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>رابعاً: الأسئلة الجوهرية الثلاثة لعلم الاقتصاد (مثلث التحكم الاقتصادي)</h2>
-        <p>نتيجة للندرة ومحدودية الموارد في مواجهة الحاجات غير المحدودة، يجد أي مجتمع أو نظام اقتصادي نفسه مجبراً على الإجابة عن ثلاثة أسئلة أساسية تمثل «آلية حل المشكلة الاقتصادية»:</p>
-        <svg viewBox="0 0 820 225" width="100%" role="img" aria-label="مثلث الأسئلة الاقتصادية الثلاثة">
-          <rect x="0" y="0" width="820" height="225" rx="14" fill="#0f172a" />
-          <polygon points="410,28 155,190 665,190" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" stroke-width="2.5" />
-          <rect x="260" y="14" width="300" height="46" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
-          <text x="410" y="35" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">1. ماذا ننتج؟ (What to produce?)</text>
-          <text x="410" y="52" fill="#94a3b8" font-size="12" text-anchor="middle">تخصيص الموارد وتكلفة الفرصة البديلة</text>
-          <rect x="30" y="162" width="250" height="48" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5" />
-          <text x="155" y="183" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">2. كيف ننتج؟ (How to produce?)</text>
-          <text x="155" y="200" fill="#94a3b8" font-size="12" text-anchor="middle">الكفاءة والتقنية بأقل تكلفة</text>
-          <rect x="540" y="162" width="250" height="48" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
-          <text x="665" y="183" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">3. لمن ننتج؟ (For whom to produce?)</text>
-          <text x="665" y="200" fill="#94a3b8" font-size="12" text-anchor="middle">توزيع الناتج والدخول والعدالة</text>
-        </svg>
-        <div class="grid" style="margin-top:14px;">
-          <div class="mini-card">
-            <h3>ماذا ننتج؟</h3>
-            <p>تحديد طبيعة وحجم السلع والخدمات الأكثر إلحاحاً للمجتمع (مثل: المستشفيات أم الكماليات؟). يرتبط بـ <strong>تخصيص الموارد وتكلفة الفرصة البديلة</strong>، لأن إنتاج سلعة معينة يعني التضحية بإنتاج بديل آخر.</p>
-          </div>
-          <div class="mini-card">
-            <h3>كيف ننتج؟</h3>
-            <p>اختيار الطريقة المثلى والتقنية الأنسب للإنتاج بأقل تكلفة (الاعتماد على العمل أم رأس المال والتكنولوجيا؟). يرتبط بـ <strong>عوامل الإنتاج (المحور السادس)</strong> وتعظيم العائد وتقليل الهدر.</p>
-          </div>
-          <div class="mini-card">
-            <h3>لمن ننتج؟</h3>
-            <p>تحديد كيفية توزيع الناتج الاجتماعي والثروات بين أفراد المجتمع (حسب القدرة الشرائية، أم الحاجة، أم معايير اجتماعية أخرى؟). يرتبط بـ <strong>الأسواق، الأسعار، وتوزيع الدخول (المحور العاشر)</strong>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>خامساً: أهمية علم الاقتصاد وأهدافه</h2>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>أهمية علم الاقتصاد (4 أبعاد)</h3>
-            <ol>
-              <li><strong>تجاوز العشوائية الفردية:</strong> الانتقال من التمني إلى التحليل المنهجي المرتكز على البيانات والخيارات المتاحة.</li>
-              <li><strong>التعامل مع حقيقة الندرة (القيود):</strong> توفير أدوات رياضية ومنطقية لإدارة الموارد المحدودة (وقت، ميزانية، طاقة) بأعلى كفاءة ممكنة.</li>
-              <li><strong>قراءة محركات الأسواق والسلوك:</strong> فهم الآليات التي تحكم تفاعل الأعوان الاقتصاديين (أسر، شركات) وتذبذب الأسعار.</li>
-              <li><strong>فهم الاقتصاد الكلي والسياسات العامة:</strong> إدراك أثر السياسات الحكومية الكبرى (معالجة التضخم، البطالة، والأزمات الدورية).</li>
-            </ol>
-          </div>
-          <div class="mini-card">
-            <h3>أهداف المقياس (4 مهارات تحليلية)</h3>
-            <ol>
-              <li><strong>ترشيد صنع القرار والمفاضلات:</strong> بناء عقلية تحليلية لإدارة الندرة وموازنة التكاليف والعوائد.</li>
-              <li><strong>حساب تكلفة الفرصة البديلة:</strong> ترسيخ قاعدة أن تكلفة أي اختيار تعني التنازل عن البديل الأفضل التالي.</li>
-              <li><strong>فهم كفاءة الأسواق والتفاعل:</strong> استيعاب دور الأسواق وآليات الأسعار في تنظيم الإنتاج والتوزيع.</li>
-              <li><strong>استيعاب قوى الاقتصاد الكلي:</strong> إدراك دور الإنتاجية كمحدد لمستوى المعيشة وتقييم أثر السياسات الحكومية والنقدية.</li>
-            </ol>
-          </div>
-        </div>
-        <div class="callout" style="margin-top:14px;">
-          <strong>خلاصة المحاضرة:</strong> الاقتصاد ولد من رحم الحاجة لتنظيم الموارد وإدارتها بحكمة، وبدأ كتدبير منزلي (<em>Oikonomos</em>) ليصبح علماً يحكم سياسات الدول والأسواق عبر دراسة الخيارات والحوافز.
-        </div>
+    <!-- المحاور المرتبطة بالمحاضرات -->
+    <section id="axes" class="panel active">
+      <div class="layout">
+        <aside class="axis-list no-print" id="axisNav"></aside>
+        <div id="axisContent"></div>
       </div>
     </section>
 
-    <!-- 2. خريطة المقياس -->
-    <section id="syllabus" class="panel">
+    <!-- خريطة المحاور الـ 13 -->
+    <section id="map" class="panel">
       <div class="card">
-        <h2>خريطة الرحلة العلمية (عبر 13 محاضرة متسلسلة)</h2>
-        <p class="muted">ينتظم مقياس «مقدمة في العلوم الاقتصادية» عبر ثلاث محطات مترابطة:</p>
-
-        <div class="station-title">المحطة الأولى: التأسيس والمفاهيم (المحاور من 1 إلى 6)</div>
+        <h2>خريطة الرحلة العلمية (3 محطات · 13 محوراً)</h2>
         <table>
-          <thead><tr><th style="width:140px;">المحور</th><th>محتوى المادة التعليمية</th></tr></thead>
-          <tbody>
-            <tr><td>المحور 01</td><td>طبيعة علم الاقتصاد</td></tr>
-            <tr><td>المحور 02</td><td>طبيعة علم الاقتصاد وعلاقته بالعلوم الأخرى</td></tr>
-            <tr><td>المحور 03</td><td>العلاقة بين الاقتصاد والرياضيات وعلوم الحاسوب</td></tr>
-            <tr><td>المحور 04</td><td>فروع الاقتصاد: نظرية الاقتصاد الجزئي ونظرية الاقتصاد الكلي</td></tr>
-            <tr><td>المحور 05</td><td>المشكلة الاقتصادية: الحاجات والندرة، الموارد ووسائل الإشباع، وكيفية معالجتها</td></tr>
-            <tr><td>المحور 06</td><td>عوامل الإنتاج: العمل، الطبيعة (الأرض)، رأس المال، والتنظيم</td></tr>
-          </tbody>
-        </table>
-
-        <div class="station-title">المحطة الثانية: الهياكل والأعوان (المحاور من 7 إلى 9)</div>
-        <table>
-          <thead><tr><th style="width:140px;">المحور</th><th>محتوى المادة التعليمية</th></tr></thead>
-          <tbody>
-            <tr><td>المحور 07</td><td>الدورة الاقتصادية والأعوان الاقتصاديون</td></tr>
-            <tr><td>المحور 08</td><td>النشاط والعمليات الاقتصادية: الإنتاج، الدخل، الاستثمار، التبادل، الاستهلاك، والادخار</td></tr>
-            <tr><td>المحور 09</td><td>المؤسسات الاقتصادية: مفاهيمها، تعريفاتها، تصنيفاتها، وخصائصها</td></tr>
-          </tbody>
-        </table>
-
-        <div class="station-title">المحطة الثالثة: الأسواق والسياسات والمؤشرات (المحاور من 10 إلى 13)</div>
-        <table>
-          <thead><tr><th style="width:140px;">المحور</th><th>محتوى المادة التعليمية</th></tr></thead>
-          <tbody>
-            <tr><td>المحور 10</td><td>السوق، السعر، والتوازن: مفهوم السوق، أنواعه والمشاركون فيه، الطلب والعرض، والتوازن</td></tr>
-            <tr><td>المحور 11</td><td>النظام الاقتصادي والسياسات الاقتصادية</td></tr>
-            <tr><td>المحور 12</td><td>النقود والبنوك: أصولها، أنواعها، ووظائفها التقليدية والحديثة</td></tr>
-            <tr><td>المحور 13</td><td>المصطلحات الاقتصادية الكبرى: البطالة والتشغيل، التضخم، العولمة الاقتصادية، النمو الاقتصادي، والتنمية المستدامة</td></tr>
-          </tbody>
+          <thead><tr><th>المحور</th><th>المحطة</th><th>المحتوى المقرر</th><th>الربط بالملف</th></tr></thead>
+          <tbody id="mapBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 3. الأعمال الموجهة TP 01 -->
-    <section id="tp" class="panel">
+    <!-- التقويمات وكلمة الختام -->
+    <section id="evals" class="panel">
       <div class="card">
-        <h2>حصة الأعمال الموجهة (TP No. 1): مدخل إلى التفكير الاقتصادي وتحليل السلوك</h2>
-        <p class="muted"><strong>الأهداف البيداغوجية:</strong> (1) إسقاط المفاهيم النظرية للمحور الأول (الجذور التاريخية والندرة الضمنية) على الواقع المعيشي للطلبة. (2) التدرب على طرح الأسئلة التحليلية من منظور إدارة الموارد واختيار البدائل.</p>
+        <h2>التقويم التطبيقي رقم 01 (Quiz Practical)</h2>
+        <p><strong>المسألة 1 (4 نقاط):</strong> مؤسسة ناشئة تنتج برمجيات إدارة الموارد واللوجستيات تحت قيد الندرة. سقف الإنتاج يفرضه محدودية عوامل الإنتاج؛ النقاط داخل المنحنى (هدر/بطالة)، على المنحنى (كفاءة باريتو)، وخارج المنحنى (مستحيلة حالياً). التكلفة البديلة تتزايد بسبب عدم تجانس الموارد.</p>
+        <p><strong>المسألة 2 (3 نقاط):</strong> فرض حد أقصى للإيجارات دون التوازن يرفع الطلب ويخفض العرض، فيُحدث عجزاً وسوقاً سوداء وتراجعاً في الصيانة.</p>
       </div>
-
       <div class="card">
-        <h3>01. ورشة النقاش المفتوح — «الاقتصاد في حياتنا اليومية»</h3>
-        <p><strong>المشهد التفاعلي:</strong> تخيّل شاباً جامعياً انتقل حديثاً للسكن في الإقامة الجامعية، ولديه ميزانية ومصروف شهري مقيد جداً (منحة محدودة)، ووقت يومي محدد (24 ساعة).</p>
-        <ul>
-          <li>ما هي الموارد المحدودة التي يملكها هذا الطالب؟</li>
-          <li>ما هي الاحتياجات المتنافسة التي يريد تغطيتها؟</li>
-          <li>كيف يمارس عملية «إدارة البيت» (<em>Oikonomos</em>) بشكل يومي دون أن يشعر؟</li>
-        </ul>
-        <details>
-          <summary>عرض الإجابة النموذجية والاستنتاج</summary>
-          <p>الموارد المحدودة هي <strong>المال (المنحة)، الوقت (24 ساعة)، والجهد</strong>. والاحتياجات المتنافسة تشمل <strong>الطعام، الكتب، التنقل، والترفيه</strong>. يمارس الطالب عملية <em>Oikonomos</em> حين يرتب أولوياته ويخصص أمواله ووقته لتغطية الضروريات أولاً، مضحياً ببعض الرغبات الثانوية بسبب عدم كفاية الموارد.</p>
-          <p><strong>الاستنتاج:</strong> الاقتصاد ليس شيئاً مجرداً في البورصة، بل هو علم إدارة الموارد الشحيحة في أصغر وحدة مجتمعية (الفرد والأسرة).</p>
+        <h2>التقويم التطبيقي رقم 02 — مؤسسة «تحليل»</h2>
+        <details open>
+          <summary>عرض الأسئلة والتصحيح النموذجي (7 نقاط)</summary>
+          <table>
+            <thead><tr><th>#</th><th>السؤال</th><th>الإجابة النموذجية</th><th>الحساب</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>سبب تأسيس مؤسسة بدل العمل الفردي</td><td>تكاليف المعاملات في السوق أكبر من كلفة التنسيق الداخلي</td><td>1 ن</td></tr>
+              <tr><td>2</td><td>تتبع أثر الواقعة 1 في 4 حلقات</td><td>انخفاض الإنفاق ← انخفاض الطلب وتراكم المخزون ← خفض الإنتاج والتشغيل ← انخفاض دخل الأسر</td><td>1 ن</td></tr>
+              <tr><td>3</td><td>نوع التغير في الواقعة 2</td><td>إزاحة منحنى الطلب نحو اليسار (تغير غير سعري)</td><td>1 ن</td></tr>
+              <tr><td>4</td><td>التوازن لـ Qd = 80 - 2P و Qs = 10 + 3P</td><td>P = 14 ألف دج، Q = 52 مئة (5,200 اشتراك)</td><td>80-2P=10+3P</td></tr>
+              <tr><td>5</td><td>المضاعف والحد الأقصى لودائع 3 ملايين (R=10%)</td><td>المضاعف = 10، الحد الأقصى = 30 مليون دج</td><td>1/0.1 × 3</td></tr>
+              <tr><td>6</td><td>نوع السياسة في الواقعة 3 + إجراء مالي</td><td>سياسة نقدية توسعية + خفض الضرائب أو زيادة الإنفاق العام</td><td>1 ن</td></tr>
+              <tr><td>7</td><td>سرعة الدوران (Y·P=2400، M=400)</td><td>V = 6 مرات/سنة؛ تنخفض مع انتشار الخوف</td><td>2400 / 400</td></tr>
+            </tbody>
+          </table>
         </details>
       </div>
-
       <div class="card">
-        <h3>02. مختبر تحليل الحوافز والسلوك وصنع القرار (Incentives Lab)</h3>
-        <div class="grid">
-          <div class="mini-card">
-            <p><strong>الحالة الأولى:</strong> الجامعة تعد أصحاب المعدلات الأولى بإعفاءات وأولوية سكن. كيف سيؤثر ذلك على دراستهم؟</p>
-            <details>
-              <summary>التحليل الاقتصادي</summary>
-              <p>الإعفاء وأولوية السكن يمثلان <strong>حافزاً إيجابياً</strong> يرفع تكلفة الرسوب ويغري العقل البشري بتعظيم الجهد والتركيز في الدراسة.</p>
-            </details>
-          </div>
-          <div class="mini-card">
-            <p><strong>الحالة الثانية:</strong> الحكومة ترفع أسعار الوقود بشكل مفاجئ. كيف سيتحرك المواطن؟</p>
-            <details>
-              <summary>التحليل الاقتصادي</summary>
-              <p>ارتفاع أسعار الوقود يمثل <strong>حافزاً سلبياً (تكلفة إضافية)</strong> يجبر المستهلك على تعديل سلوكه والبحث عن بدائل مثل النقل العمومي أو تقليل التنقلات غير الضرورية.</p>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>03. ورشة إسقاط «الأسئلة الثلاثة الكبرى» على حياة الطالب</h3>
-        <table>
-          <thead><tr><th style="width:180px;">السؤال الاقتصادي</th><th>إسقاطه على حياة الطالب الجامعي</th><th>المفهوم المحوري</th></tr></thead>
-          <tbody>
-            <tr><td><strong>ماذا ننتج (نستهلك)؟</strong></td><td>قرارك بتوجيه ميزانيتك المحدودة نحو شراء كتاب أساسي بدلاً من سلع ترفيهية عابرة.</td><td>تخصيص الموارد وتكلفة الفرصة البديلة</td></tr>
-            <tr><td><strong>كيف ننتج (نحقق الهدف)؟</strong></td><td>اختيار طريقة استغلال وقتك (24 ساعة): مراجعة جماعية فعالة أم تشتت فردي وإهدار للوقت؟</td><td>الكفاءة الإنتاجية والتقنية (Optimization)</td></tr>
-            <tr><td><strong>لمن ننتج (نوجّه المنفعة)؟</strong></td><td>هل تستثمر نجاحك لنفسك فقط، أم تساهم في مساعدة عائلتك وتطوير مجتمعك المحلي؟</td><td>التوزيع وعوائد الجهد والعدالة</td></tr>
-          </tbody>
-        </table>
+        <h2>كلمة ختام السداسي</h2>
+        <p class="muted">شكر الطلبة على الحضور والانضباط، والتوصية بالهدوء والنظام في المراجعة قبل الامتحان مع التوكل على الله.</p>
       </div>
     </section>
 
-    <!-- 4. قاموس المصطلحات -->
+    <!-- قاموس المصطلحات -->
     <section id="glossary" class="panel">
       <div class="card">
-        <h2>قاموس المصطلحات الاقتصادية (عربي — إنجليزي)</h2>
+        <h2>قاموس المصطلحات المجمّع (عربي — إنجليزي)</h2>
+        <input type="search" id="termSearch" placeholder="ابحث عن مصطلح بالعربية أو الإنجليزية..." />
         <table>
-          <thead><tr><th>المصطلح بالعربية</th><th>المقابل بالإنجليزية</th><th>ملاحظة سريعة</th></tr></thead>
-          <tbody>
-            <tr><td>علم الاقتصاد</td><td dir="ltr" style="text-align:left">Economics</td><td>دراسة إدارة المجتمع لموارده المحدودة.</td></tr>
-            <tr><td>إدارة المنزل / الاقتصاد</td><td dir="ltr" style="text-align:left">Economy / Oikonomos</td><td>الأصل اليوناني المشتق من Oikos وNomos.</td></tr>
-            <tr><td>الموارد</td><td dir="ltr" style="text-align:left">Resources</td><td>الوقت، المال، العمل، الأرض، رأس المال، والتنظيم.</td></tr>
-            <tr><td>الندرة</td><td dir="ltr" style="text-align:left">Scarcity</td><td>محدودية الموارد في مواجهة حاجات غير محدودة.</td></tr>
-            <tr><td>الرشد الاقتصادي / الرشيد</td><td dir="ltr" style="text-align:left">Rationality / Rational</td><td>الموازنة بين التكاليف والعوائد لتعظيم المنفعة.</td></tr>
-            <tr><td>الحوافز</td><td dir="ltr" style="text-align:left">Incentives</td><td>كل ما يشجع أو يثبط سلوك الفاعل الاقتصادي.</td></tr>
-            <tr><td>تخصيص الموارد</td><td dir="ltr" style="text-align:left">Resource Allocation</td><td>توجيه الموارد الشحيحة نحو الاستخدامات الأكثر أولوية.</td></tr>
-            <tr><td>المفاضلة</td><td dir="ltr" style="text-align:left">Trade-off</td><td>الحصول على شيء يتطلب غالباً التنازل عن شيء آخر.</td></tr>
-            <tr><td>تكلفة الفرصة البديلة</td><td dir="ltr" style="text-align:left">Opportunity Cost</td><td>قيمة أفضل بديل يتم التخلي عنه عند اتخاذ قرار.</td></tr>
-            <tr><td>اتخاذ القرار</td><td dir="ltr" style="text-align:left">Decision-Making</td><td>الاختيار الواعي بين البدائل المتاحة.</td></tr>
-          </tbody>
+          <thead><tr><th>المصطلح</th><th>المقابل بالإنجليزية</th><th>المحور</th></tr></thead>
+          <tbody id="glossaryBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 5. اختبار ذاتي -->
+    <!-- اختبار شامل -->
     <section id="quiz" class="panel">
       <div class="card">
-        <h2>اختبار ذاتي شامل (6 أسئلة) مع تصحيح فوري</h2>
-        <div id="quizContainer"></div>
-        <button class="btn btn-ok" id="gradeQuizBtn">تصحيح الاختبار وعرض التفسير</button>
-        <p id="quizTotal" style="font-size:1.05rem; font-weight:700; margin-top:12px;"></p>
+        <h2>اختبار ذاتي شامل عبر المحاور</h2>
+        <div id="quizBox"></div>
+        <button class="btn btn-ok" id="gradeBtn">تصحيح الاختبار</button>
+        <p id="quizRes" style="font-weight:700; margin-top:12px;"></p>
       </div>
     </section>
 
-    <!-- 6. ملاحظاتي -->
+    <!-- ملاحظاتي -->
     <section id="notes" class="panel">
       <div class="card">
-        <h2>دفتر ملاحظات الطالب (يُحفظ محلياً في المتصفح)</h2>
-        <textarea id="notesBox" rows="8" placeholder="دوّن أفكارك، أسئلتك للمدرج، أو أمثلتك الخاصة على الحوافز وتكلفة الفرصة البديلة..."></textarea>
-        <div class="no-print" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-ok" id="saveNotesBtn">حفظ الملاحظات</button>
-          <button class="btn btn-accent" onclick="window.print()">طباعة المحاضرة / حفظ PDF</button>
+        <h2>ملاحظاتي وطباعة</h2>
+        <textarea id="notesTxt" rows="7" placeholder="اكتب ملخصك أو ملاحظاتك حسب المحاور..."></textarea>
+        <div class="no-print" style="margin-top:10px; display:flex; gap:10px;">
+          <button class="btn btn-ok" id="saveNotes">حفظ محلياً</button>
+          <button class="btn" onclick="window.print()">طباعة / PDF</button>
         </div>
-        <p id="saveStatus" class="muted"></p>
       </div>
     </section>
   </main>
 
-  <footer>
-    مقدمة في العلوم الاقتصادية — جامعة قاصدي مرباح ورقلة · د. نعيمي رشيد (2026) · منصة مفتوحة الوصول
-  </footer>
-
   <script>
-    // التنقل بين التبويبات
-    document.querySelectorAll("nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-
-    // بيانات الاختبار
-    const quizData = [
+    const axesData = [
       {
-        q: "المعنى التاريخي والأصلي للمصطلح اليوناني Oikonomos هو:",
-        opts: ["إدارة شؤون البيت", "السياسة النقدية", "التجارة الدولية"],
-        ans: 0,
-        exp: "Oikos تعني البيت أو المنزل، وNomos تعني القاعدة أو الإدارة."
+        id: "ax1",
+        num: "المحور 01",
+        title: "طبيعة علم الاقتصاد",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرة 01 + TP 01",
+        summary: "الأصل اليوناني Oikonomos (إدارة شؤون البيت)، التعريف الحديث، الرشد الاقتصادي، الاستجابة للحوافز، والأسئلة الثلاثة (ماذا، كيف، لمن ننتج؟).",
+        tp: "ورشة الإقامة الجامعية (منحة و24 ساعة)، مختبر الحوافز (الإعفاءات مقابل أسعار الوقود)، وإسقاط الأسئلة الثلاثة على الطالب."
       },
       {
-        q: "يركّز الفاعل الاقتصادي الرشيد (Rational) عند اتخاذ قراراته على:",
-        opts: ["الإنفاق العشوائي", "الموازنة بين التكاليف والعوائد", "تجاهل البدائل المتاحة"],
-        ans: 1,
-        exp: "الرشد الاقتصادي يعني تعظيم المنفعة أو الربح بمقارنة التكاليف بالعوائد في حدود الموارد المتاحة."
+        id: "ax2",
+        num: "المحور 02",
+        title: "طبيعة علم الاقتصاد وعلاقته بالعلوم الأخرى",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرتان 02 و03",
+        summary: "تقاطع الاقتصاد مع الاجتماع (الهيبة الاجتماعية)، علم النفس (الاقتصاد السلوكي وسقطة القطيع)، القانون (حقوق الملكية)، والعلوم السياسية.",
+        tp: "ربط السلوك البشري بالمؤسسات والقواعد قبل نمذجته."
       },
       {
-        q: "وعد الجامعة لأصحاب المعدلات الأولى بإعفاءات وأولوية سكن يُعدّ مثالاً على:",
-        opts: ["حافز إيجابي", "حافز سلبي", "مشكلة توزيع"],
-        ans: 0,
-        exp: "المكافآت والإعفاءات حوافز إيجابية تشجع الطلبة على بذل جهد أكبر."
+        id: "ax3",
+        num: "المحور 03",
+        title: "العلاقة بين الاقتصاد والرياضيات وعلوم الحاسوب",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرتان 02 و03 + TP 2 & 3",
+        summary: "التجريد والنمذجة، الذكاء الاصطناعي لتقليل الهدر، محاكاة توازن السوق (QD=100-5P, QS=10+3P)، ومحاكاة توزيع الثروة وقانون باريتو (80/20).",
+        tp: "حلقة التكرار والشرط البرمجي للوصول إلى سعر التوازن، ومجتمع الـ 100 وكيل."
       },
       {
-        q: "أي سؤال اقتصادي يرتبط مباشرةً بالكفاءة الإنتاجية والتقنية (Optimization)؟",
-        opts: ["ماذا ننتج؟", "كيف ننتج؟", "لمن ننتج؟"],
-        ans: 1,
-        exp: "سؤال «كيف ننتج؟» يبحث في اختيار الطريقة والتقنية المثلى بأقل تكلفة ممكنة."
+        id: "ax4",
+        num: "المحور 04",
+        title: "فروع الاقتصاد: الجزئي والكلي",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرة 04 + TD 04",
+        summary: "العدسة المجهرية (MR=MC، تعظيم الربح/المنفعة) مقابل العدسة الواسعة (GDP=C+I+G+NX، نصيب الفرد، التدفق الدائري، التسربات والحقن).",
+        tp: "تصنيف الظواهر، حساب GDP بالطرق الثلاث، GDP Deflator ومعدل التضخم (22.72%)، والتوازن الكلي (Y*=500)."
       },
       {
-        q: "تخصيص ميزانية الطالب لشراء كتاب أساسي بدلاً من سلعة ترفيهية يجيب عن سؤال:",
-        opts: ["ماذا ننتج / نستهلك؟", "كيف ننتج؟", "لمن ننتج؟"],
-        ans: 0,
-        exp: "هذا يعبّر عن تحديد الأولويات وتخصيص الموارد وتكلفة الفرصة البديلة."
+        id: "ax5",
+        num: "المحور 05",
+        title: "المشكلة الاقتصادية: الحاجات، الندرة، الموارد، ووسائل الإشباع",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرة 05 + TD 05",
+        summary: "الفرق بين الحاجات والرغبات، القلة العامة مقابل الندرة الاقتصادية، اختبار سعر الصفر (P=0)، ومنحنى إمكانيات الإنتاج V=100-C².",
+        tp: "المشتقات MRT=|-2C|، النقاط الكفؤة/غير الكفؤة/المستحيلة، ومبدأ الأغصان الدانية."
       },
       {
-        q: "تحديد كيفية تقسيم الناتج الاجتماعي بين أفراد المجتمع يرتبط أساساً بـ:",
-        opts: ["توزيع الدخول والعدالة (لمن ننتج؟)", "الرشد الفردي فقط", "إلغاء الندرة"],
-        ans: 0,
-        exp: "سؤال «لمن ننتج؟» يعالج آليات توزيع الثروة والدخل بين أفراد المجتمع."
+        id: "ax6",
+        num: "المحور 06",
+        title: "عوامل الإنتاج",
+        station: "المحطة 1: التأسيس والمفاهيم",
+        source: "المحاضرة 05",
+        summary: "الأرض (الريع)، العمل (الأجور)، رأس المال المادي (الفائدة)، والتنظيم/ريادة الأعمال (الربح)، إضافة إلى رأس المال البشري والتكنولوجيا.",
+        tp: "تفسير انزياح سقف PPF نحو الخارج عبر الإنتاجية والمؤسسات."
+      },
+      {
+        id: "ax7",
+        num: "المحور 07",
+        title: "الدورة الاقتصادية والأعوان الاقتصاديون",
+        station: "المحطة 2: الهياكل والأعوان",
+        source: "المحاضرة 04 + المحاضرة 06",
+        summary: "التفاعل بين الأسر والشركات والدولة والعالم الخارجي عبر سوق السلع وعوامل الإنتاج، وتطابق التدفق العيني والنقدي.",
+        tp: "تتبع التسربات (S, T, M) والحقن (I, G, X) في اقتصاد الواحة."
+      },
+      {
+        id: "ax8",
+        num: "المحور 08",
+        title: "النشاط والعمليات الاقتصادية",
+        station: "المحطة 2: الهياكل والأعوان",
+        source: "المحاضرة 06 + TP 06",
+        summary: "العمليات السبع (الإنتاج، التوزيع، التبادل، الاستهلاك، الادخار، الاستثمار، التجارة الخارجية)، تشخيص الاختلالات، وأثر المزاحمة (Crowding Out).",
+        tp: "مفارقة الادخار وعدم اليقين، ومناقشة منع الاستيراد كلياً."
+      },
+      {
+        id: "ax9",
+        num: "المحور 09",
+        title: "المؤسسات الاقتصادية",
+        station: "المحطة 2: الهياكل والأعوان",
+        source: "محاضرة المؤسسات الاقتصادية",
+        summary: "نشأة المؤسسة لتقليل تكاليف المعاملات، نموذج IPEMER، التصنيفات (القطاعات، الملكية، الشكل القانوني، الحجم، Start-ups، Cartel، Trust)، والاستدامة.",
+        tp: "دراسة حالة قصة «مريم» في تأسيس مؤسسة برمجيات."
+      },
+      {
+        id: "ax10",
+        num: "المحور 10",
+        title: "السوق، السعر، والتوازن",
+        station: "المحطة 3: الأسواق والسياسات والمؤشرات",
+        source: "المحاضرة 08 + TP 08",
+        summary: "هياكل السوق، قوانين الطلب والعرض، الانتقال على المنحنى مقابل الإزاحة، الحالات الأربع للتوازن، واليد الخفية (العجز والفائض).",
+        tp: "تحليل إزاحات E1 إلى E2 في الطلب والعرض."
+      },
+      {
+        id: "ax11",
+        num: "المحور 11",
+        title: "النظام الاقتصادي والسياسات الاقتصادية",
+        station: "المحطة 3: الأسواق والسياسات والمؤشرات",
+        source: "المحاضرة 09 + مسائل تطبيقية",
+        summary: "اقتصاد السوق، المخطط، والمختلط؛ الركود والتضخم؛ السياسة المالية والسياسة النقدية (توسعية وانكماشية).",
+        tp: "مسألة «اقتصادان، مشكلة واحدة» ومسألة «المستشار الاقتصادي»."
+      },
+      {
+        id: "ax12",
+        num: "المحور 12",
+        title: "النقود والبنوك",
+        station: "المحطة 3: الأسواق والسياسات والمؤشرات",
+        source: "المحاضرة 10",
+        summary: "عيوب المقايضة، أنواع النقود، الوظائف والسيولة، الاحتياطي الجزئي وخلق النقود، مضاعف النقود (1/R)، ومعادلة التبادل M·V = P·Y.",
+        tp: "سلسلة خلق الودائع عند احتياطي 10% وحساب سرعة دوران النقود."
+      },
+      {
+        id: "ax13",
+        num: "المحور 13",
+        title: "المصطلحات الاقتصادية الكبرى",
+        station: "المحطة 3: الأسواق والسياسات والمؤشرات",
+        source: "الملحق 01",
+        summary: "البطالة والمشاركة، أنواع التضخم، العولمة الاقتصادية والميزة النسبية، النمو الاقتصادي مقابل التنمية الاقتصادية والتنمية المستدامة.",
+        tp: "تطبيقات حساب معدلات البطالة والمشاركة والنمو والتضخم."
       }
     ];
 
-    const quizContainer = document.getElementById("quizContainer");
-    quizContainer.innerHTML = quizData.map((item, idx) => `
-      <div class="q-item" id="qcard-${idx}">
-        <div><strong>${idx + 1}. ${item.q}</strong></div>
-        ${item.opts.map((o, i) => `
-          <label style="display:block; margin-top:6px; cursor:pointer;">
-            <input type="radio" name="q${idx}" value="${i}" /> ${o}
-          </label>
-        `).join("")}
-        <div class="q-feedback" id="qfb-${idx}"></div>
+    const axisNav = document.getElementById("axisNav");
+    const axisContent = document.getElementById("axisContent");
+
+    function renderAxis(i) {
+      document.querySelectorAll(".axis-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      const a = axesData[i];
+      axisContent.innerHTML = `
+        <div class="card">
+          <span class="pill">${a.num}</span>
+          <span class="pill">${a.station}</span>
+          <span class="pill">${a.source}</span>
+          <h1 style="margin-top:10px;">${a.title}</h1>
+          <div class="callout"><strong>الخلاصة المفاهيمية:</strong> ${a.summary}</div>
+          <details open>
+            <summary>التطبيقات والتمارين المرتبطة بالمحور</summary>
+            <p>${a.tp}</p>
+          </details>
+        </div>
+      `;
+    }
+
+    axisNav.innerHTML = axesData.map((a, i) =>
+      `<button class="axis-btn ${i === 0 ? "active" : ""}" onclick="renderAxis(${i})">${a.num}: ${a.title}</button>`
+    ).join("");
+    renderAxis(0);
+
+    document.getElementById("mapBody").innerHTML = axesData.map(a =>
+      `<tr><td>${a.num}</td><td>${a.station}</td><td>${a.title}</td><td>${a.source}</td></tr>`
+    ).join("");
+
+    const glossary = [
+      ["تكلفة الفرصة البديلة", "Opportunity Cost", "المحور 01 / 05"],
+      ["الاقتصاد السلوكي", "Behavioral Economics", "المحور 02"],
+      ["توازن السوق", "Market Equilibrium", "المحور 03 / 10"],
+      ["الناتج المحلي الإجمالي", "Gross Domestic Product (GDP)", "المحور 04"],
+      ["منحنى إمكانيات الإنتاج", "Production Possibility Frontier", "المحور 05"],
+      ["عوامل الإنتاج", "Factors of Production", "المحور 06"],
+      ["التدفق الدائري", "Circular-Flow Diagram", "المحور 07"],
+      ["أثر المزاحمة", "Crowding Out", "المحور 08"],
+      ["تكاليف المعاملات", "Transaction Costs", "المحور 09"],
+      ["اليد الخفية", "Invisible Hand", "المحور 10"],
+      ["السياسة المالية / النقدية", "Fiscal / Monetary Policy", "المحور 11"],
+      ["مضاعف النقود", "Money Multiplier", "المحور 12"],
+      ["التنمية المستدامة", "Sustainable Development", "المحور 13"]
+    ];
+    const gBody = document.getElementById("glossaryBody");
+    const drawGlossary = (q = "") => {
+      const f = glossary.filter(([ar, en, ax]) => (ar + en + ax).toLowerCase().includes(q.toLowerCase()));
+      gBody.innerHTML = f.map(([ar, en, ax]) =>
+        `<tr><td>${ar}</td><td dir="ltr" style="text-align:left">${en}</td><td>${ax}</td></tr>`
+      ).join("");
+    };
+    drawGlossary();
+    document.getElementById("termSearch").addEventListener("input", e => drawGlossary(e.target.value));
+
+    const qs = [
+      { q: "ما شرط تعظيم الربح في الاقتصاد الجزئي؟", opts: ["MR = MC", "C = I", "M = X"], ans: 0 },
+      { q: "ماذا يحدث لسعر وكمية التوازن عند زيادة العرض (إزاحة يميناً)؟", opts: ["انخفاض السعر وارتفاع الكمية", "ارتفاع السعر وانخفاض الكمية", "لا تغير"], ans: 0 },
+      { q: "ما مضاعف النقود إذا كانت نسبة الاحتياطي القانوني 10%؟", opts: ["10", "5", "2"], ans: 0 }
+    ];
+    document.getElementById("quizBox").innerHTML = qs.map((item, i) => `
+      <div class="q-item">
+        <div><strong>${i + 1}. ${item.q}</strong></div>
+        ${item.opts.map((o, j) => `<label style="display:block;margin-top:5px"><input type="radio" name="qq${i}" value="${j}"> ${o}</label>`).join("")}
       </div>
     `).join("");
-
-    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
-      let score = 0;
-      quizData.forEach((item, idx) => {
-        const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
-        const fb = document.getElementById(`qfb-${idx}`);
-        if (!chosen) {
-          fb.textContent = "لم تختر إجابة بعد.";
-          fb.className = "q-feedback muted";
-        } else if (Number(chosen.value) === item.ans) {
-          score++;
-          fb.textContent = `إجابة صحيحة — ${item.exp}`;
-          fb.className = "q-feedback ok-text";
-        } else {
-          fb.textContent = `إجابة غير صحيحة — الصحيح: «${item.opts[item.ans]}». ${item.exp}`;
-          fb.className = "q-feedback err-text";
-        }
+    document.getElementById("gradeBtn").addEventListener("click", () => {
+      let s = 0;
+      qs.forEach((item, i) => {
+        const ch = document.querySelector(`input[name="qq${i}"]:checked`);
+        if (ch && Number(ch.value) === item.ans) s++;
       });
-      document.getElementById("quizTotal").textContent = `النتيجة النهائية: ${score} من ${quizData.length}`;
+      document.getElementById("quizRes").textContent = `النتيجة: ${s} / ${qs.length}`;
     });
 
-    // حفظ الملاحظات محلياً
-    const notesBox = document.getElementById("notesBox");
-    const saveStatus = document.getElementById("saveStatus");
-    try { notesBox.value = localStorage.getItem("econ_ouargla_lec01_notes") || ""; } catch (_) {}
-    document.getElementById("saveNotesBtn").addEventListener("click", () => {
-      try {
-        localStorage.setItem("econ_ouargla_lec01_notes", notesBox.value);
-        saveStatus.textContent = "تم حفظ الملاحظات محلياً بنجاح.";
-      } catch (_) {
-        saveStatus.textContent = "تعذر الحفظ المحلي في هذا المتصفح.";
-      }
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button, .panel").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const notesTxt = document.getElementById("notesTxt");
+    try { notesTxt.value = localStorage.getItem("econ_s1_2026_notes") || ""; } catch (_) {}
+    document.getElementById("saveNotes").addEventListener("click", () => {
+      try { localStorage.setItem("econ_s1_2026_notes", notesTxt.value); alert("تم الحفظ."); } catch (_) {}
     });
   </script>
 </body>
 </html>
-```[cite: 4, 5, 6, 7, 8, 9, 10, 11, 12]
-
-عندما تكون جاهزاً للمحاضرة الثانية، أرسلها وسنحوّلها مباشرةً إلى نفس النسق أو نربط المحاضرات بملف `lectures.js` موحّد.
